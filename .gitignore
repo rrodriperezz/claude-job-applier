@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pdf
+*.png
+# Fuentes con licencia que no permite redistribuirlas (por ejemplo, Segoe UI)
+generador/fuentes/
+# Datos de terceros: los contactos de LinkedIn no se versionan
+ofertas/linkedin/contactos.db
+!docs/*.png

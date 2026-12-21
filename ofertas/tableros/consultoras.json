@@ -1,0 +1,582 @@
+[
+  {
+    "nombre": "Truelogic",
+    "carreras": "https://www.truelogic.io/careers",
+    "ats": "ashby",
+    "slug": "truelogic",
+    "slug_verificado": true,
+    "pool_url": "https://jobs.ashbyhq.com/truelogic/df72bf39-0baf-4a6e-b1a5-c4e4a3599124",
+    "alcance": "Uruguay explícito (aviso 'System Administrator - Digital Media & Technology' con ubicación Uruguay en Ashby; la página de carreras nombra Uruguay entre sus países)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "CodeRoad",
+    "carreras": "https://coderoad.com/careers",
+    "ats": "greenhouse",
+    "slug": "coderoad",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "LATAM (los avisos dicen 'Latin America | 100% Remote' y no nombran Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Loka",
+    "carreras": "https://www.loka.com/careers",
+    "ats": "greenhouse",
+    "slug": "lokainc",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "LATAM (avisos 'LatAm, North Macedonia, Portugal, Serbia'; no nombran Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Dev.Pro",
+    "carreras": "https://career.dev.pro/open-positions/",
+    "ats": "workable",
+    "slug": "devpro",
+    "slug_verificado": true,
+    "pool_url": "https://apply.workable.com/devpro/j/6693164998/",
+    "alcance": "Uruguay explícito (hay avisos con sede en Montevideo, pero son presenciales y de contenido/marketing; los DevOps listan sólo Brasil, Argentina y Colombia)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Azumo",
+    "carreras": "https://azumo.com/join-our-team",
+    "ats": "workable",
+    "slug": "azumo",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (el aviso 'Cloud DevOps Engineer' en Workable incluye Montevideo, Uruguay, remoto)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "BetterWay Devs",
+    "carreras": "https://jobs.betterway.dev/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://jobs.betterway.dev/job/always-open-software-engineers-talent-pool-24",
+    "alcance": "LATAM (el pool dice 'Remote across Latin America (Colombia, Peru, Argentina, Costa Rica, Brazil, etc.)'; no nombra Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "CONFISA Staffing Services",
+    "carreras": "https://careers.smartrecruiters.com/CONFISAINTERNATIONALGROUP",
+    "ats": "smartrecruiters",
+    "slug": "CONFISAINTERNATIONALGROUP",
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "desconocido (los 10 avisos de ese SmartRecruiters son de EE. UU.; agregadores muestran puestos en Argentina y México)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Ainamycs",
+    "carreras": "desconocido",
+    "ats": "desconocido",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "desconocido (sede en Rosario, Argentina, según el sitio)",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "Jobsity",
+    "carreras": "https://careers.jobsity.com/",
+    "ats": "teamtailor",
+    "slug": "cc-jobs-jobsity",
+    "slug_verificado": true,
+    "pool_url": "https://cc-jobs-jobsity.na.teamtailor.com/connect",
+    "alcance": "LATAM (avisos 'Colombia, Argentina, Brazil, Mexico'; no aparece Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Qubika",
+    "carreras": "https://qubika.com/careers/",
+    "ats": "manatal",
+    "slug": "qubika",
+    "slug_verificado": true,
+    "pool_url": "https://qubika.com/careers/",
+    "alcance": "Uruguay explícito (sede en Montevideo; un aviso dice 'only available to candidates in Colombia, Brazil, Mexico, Uruguay and Argentina')",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Nubity",
+    "carreras": "https://nubity.com/careers/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://nubity.com/careers-page/job-application-form/",
+    "alcance": "LATAM (avisos 'CABA y GBA, México, LATAM, Remote Friendly'; contratación en relación de dependencia en Argentina o nómina en México)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Applaudo",
+    "carreras": "https://applaudo.com/en/careers/",
+    "ats": "smartrecruiters",
+    "slug": "applaudostudios",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "solo: El Salvador, México, Colombia, Guatemala, Perú, Brasil, Costa Rica, EE. UU. (ubicaciones de los 38 avisos; ninguno nombra Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Coderio",
+    "carreras": "https://www.coderio.com/contact/careers-enquiry/",
+    "ats": "lever",
+    "slug": "coderio",
+    "slug_verificado": true,
+    "pool_url": "https://www.coderio.com/contact/careers-enquiry/",
+    "alcance": "Uruguay explícito (el aviso 'Senior Devops Engineer' en Lever lista Uruguay; centro de desarrollo en Montevideo)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Launchpad Technologies",
+    "carreras": "https://job-boards.greenhouse.io/launchpadtechnologiesinc",
+    "ats": "greenhouse",
+    "slug": "launchpadtechnologiesinc",
+    "slug_verificado": true,
+    "pool_url": "https://job-boards.greenhouse.io/launchpadtechnologiesinc/jobs/4710585006",
+    "alcance": "LATAM (avisos con ubicación 'Latam'; no nombran Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "BairesDev",
+    "carreras": "https://www.bairesdev.com/join-us/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://applicants.bairesdev.com/",
+    "alcance": "desconocido (el sitio dice profesionales en '40+ countries' y no nombra Uruguay)",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "Svitla Systems",
+    "carreras": "https://svitla.com/career/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "solo: Argentina, Chile, Colombia, Costa Rica, México (avisos LATAM de la API pública svitla.com/career/api/v1/jobs/public; Uruguay no figura en ninguno de 104)",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "AssureSoft",
+    "carreras": "https://www.assuresoft.com/careers/open-positions",
+    "ats": "greenhouse",
+    "slug": "assuresoften",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "LATAM (los 13 avisos dicen 'Location: LATAM'; oficinas en Bolivia y Paraguay; no nombran Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Wizeline",
+    "carreras": "https://www.wizeline.ai/careers/",
+    "ats": "greenhouse",
+    "slug": "wizeline",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "solo: México, Colombia (en LATAM; el resto es España, Rumania y EE. UU.)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Howdy",
+    "carreras": "https://www.howdylatam.com/careers",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (la mayoría de los 16 avisos dicen 'Argentina, Chile, Colombia, Mexico, Peru, Uruguay, Brazil')",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "Lumenalta",
+    "carreras": "https://lumenalta.com/remote-jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "LATAM (avisos 'open only to candidates based in Latin America', con solapamiento con horario del Este de EE. UU.)",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "Nearsure (hoy Nortal)",
+    "carreras": "https://careers.nortal.com/latam",
+    "ats": "greenhouse",
+    "slug": "nortal",
+    "slug_verificado": true,
+    "pool_url": "https://nortal.career.page/talent-community/talentcommunity/form",
+    "alcance": "Uruguay explícito (el aviso 'Senior Client Success Manager' pide base en Argentina, Uruguay o Chile; los otros dicen 'Latin America')",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Sur Global (Sur)",
+    "carreras": "https://hiresur.com/careers",
+    "ats": "workable",
+    "slug": "surglobal",
+    "slug_verificado": true,
+    "pool_url": "https://apply.workable.com/surglobal/",
+    "alcance": "LATAM (FAQ: 'Sur sources talent across all of Latin America and the Caribbean'; avisos en AR, BR, CO, MX, CR, BO, NI; ninguno nombra Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Scale Army",
+    "carreras": "https://careers.scalearmy.com/",
+    "ats": "ashby",
+    "slug": "Scale Army Careers",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "LATAM (FAQ: 'generally open to qualified candidates from LATAM, Africa, and Eastern Europe')",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Strider",
+    "carreras": "https://www.onstrider.com/jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://app.onstrider.com/join",
+    "alcance": "LATAM ('Remote jobs for LATAM talent with vetted US companies'; no nombra Uruguay)",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "Tecla",
+    "carreras": "https://app.tecla.io/jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://app.tecla.io/t/signup",
+    "alcance": "Uruguay explícito (el menú 'By Location' del sitio incluye Uruguay entre los países donde ofrece talento)",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "Revelo",
+    "carreras": "https://www.revelo.com/work",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://app.careers.revelo.com/",
+    "alcance": "Uruguay explícito (revelo.com tiene la página 'Find, Hire & Pay Developers in Uruguay')",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "Software Mind",
+    "carreras": "https://softwaremind.com/careers/",
+    "ats": "smartrecruiters",
+    "slug": "softwaremind",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "LATAM (avisos 'We are accepting applications from LATAM countries'; ubicaciones Buenos Aires y San José de Costa Rica)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "AltexSoft",
+    "carreras": "https://www.altexsoft.com/careers/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://www.altexsoft.com/careers/#contact-us",
+    "alcance": "LATAM (avisos con ubicación 'Latin America'; no nombra países)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "N-iX",
+    "carreras": "https://careers.n-ix.com/",
+    "ats": "greenhouse",
+    "slug": "nix",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "LATAM (avisos con ubicación 'LATAM' y uno en Colombia; ninguno nombra Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Softtek",
+    "carreras": "https://softtek.eightfold.ai/careers",
+    "ats": "eightfold",
+    "slug": "softtek.com",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "solo: México, Colombia, Argentina, Chile, Brasil, Perú, Ecuador (en LATAM; Uruguay no aparece)",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "Globant",
+    "carreras": "https://career.globant.com/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (oficina en Montevideo; avisos 'Cloud Engineer UY' y 'DevOps Engineer Senior-Level' en Montevideo)",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "AgileEngine",
+    "carreras": "https://join.agileengine.com/open-positions/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "solo: Argentina, Brasil, Colombia, México, Guatemala en LATAM (más EE. UU., Europa e India); Uruguay no figura",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "Encora (hoy Coforge)",
+    "carreras": "https://job-boards.greenhouse.io/encora10",
+    "ats": "greenhouse",
+    "slug": "encora10",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "solo: Perú, Costa Rica, Colombia, México, Brasil, Bolivia, Panamá (p. ej. 'Legal residents of Peru, Colombia, Bolivia, Costa Rica, Mexico, and Brazil'); Uruguay no aparece",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Gorilla Logic",
+    "carreras": "https://gorillalogic.com/careers/open-roles/",
+    "ats": "bamboohr",
+    "slug": "gorillalogic",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "solo: Colombia, Costa Rica (los 8 avisos dicen 'Remote: Colombia - Costa Rica')",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Avenue Code (hoy AI/R)",
+    "carreras": "https://aircompany.ai/en/about/open-opportunities.html",
+    "ats": "desconocido",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://www.linkedin.com/company/airevolutioncompany/jobs/",
+    "alcance": "desconocido (la página de AI/R menciona Latinoamérica y modelo 100 % remoto, sin países)",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "Unosquare",
+    "carreras": "https://people.unosquare.com/jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "solo: México, Bolivia, Colombia, Paraguay, Argentina (e India, Panamá, EE. UU. puntuales); Uruguay no aparece en 51 avisos",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "Blue Coding",
+    "carreras": "https://talent.bluecoding.com/",
+    "ats": "lever",
+    "slug": "bluecoding",
+    "slug_verificado": true,
+    "pool_url": "https://talent.bluecoding.com/start",
+    "alcance": "LATAM (avisos 'Remote Latam'; Uruguay figura en el mapa de la home, pero no como país de contratación explícito)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Oowlish",
+    "carreras": "https://jobs.lever.co/oowlish",
+    "ats": "lever",
+    "slug": "oowlish",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (2 avisos de Lever listan 'Montevideo, Uruguay' entre las ubicaciones)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Near",
+    "carreras": "https://jobs.hirewithnear.com/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (avisos con Uruguay como país; toman talento 'exclusively from Mexico, Central and South America, and the Caribbean')",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "South",
+    "carreras": "https://www.hireinsouth.com/jobs",
+    "ats": "recruiterflow",
+    "slug": "south",
+    "slug_verificado": true,
+    "pool_url": "https://recruiterflow.com/south/jobs/852",
+    "alcance": "Uruguay explícito (varios avisos listan 'Montevideo, Uruguay'; el talent pool dice 'Latin America')",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Vintti",
+    "carreras": "https://careers.vintti.com/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://careers.vintti.com/",
+    "alcance": "LATAM (avisos con listas de países latinoamericanos o 'Any Country')",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Teracloud",
+    "carreras": "https://www.teracloud.io/join-us",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://www.teracloud.io/join-us#contact",
+    "alcance": "desconocido (avisos cloud 'Location: Anywhere'; el sitio menciona Córdoba, Argentina y México)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "DinoCloud",
+    "carreras": "https://dinocloud.com/careers/",
+    "ats": "desconocido",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "desconocido (oficinas en Córdoba, Argentina y Bend, OR)",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "Caylent",
+    "carreras": "https://caylent.com/careers",
+    "ats": "greenhouse",
+    "slug": "caylent",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (la página de carreras lista Uruguay entre los 21 países donde trabajan; pero los 53 avisos son sólo EE. UU., Canadá, México, Brasil y Argentina)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Sophilabs",
+    "carreras": "https://sophilabs.com/careers",
+    "ats": "recruitee",
+    "slug": "sophilabs",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (Montevideo y Uruguay figuran en la página de carreras)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Arionkoder",
+    "carreras": "https://job-boards.greenhouse.io/arionkoder",
+    "ats": "greenhouse",
+    "slug": "arionkoder",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (el aviso 'Senior Mobile Engineer (Full Stack)' dice 'Argentina, Uruguay, Brazil, Colombia, Peru'; el resto dice LATAM)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Ensolvers",
+    "carreras": "https://www.ensolvers.com/become-a-solver",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "desconocido (los avisos dicen '100% Remote (US Time zone)' sin nombrar países)",
+    "pide_cuenta": "desconocido"
+  },
+  {
+    "nombre": "Hexacta (hoy GlobalLogic LATAM)",
+    "carreras": "https://www.globallogic.com/latam/career-search-page/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "Uruguay explícito (el buscador LATAM de GlobalLogic filtra por Montevideo y hoy tiene 2 avisos ahí)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Distillery",
+    "carreras": "https://distillery.com/open-positions/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": null,
+    "alcance": "LATAM (avisos como 'Senior Data Engineer' dicen 'Remote, Latin America')",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Inclusion Cloud",
+    "carreras": "https://inclusioncloud.com/about/apply-for-jobs",
+    "ats": "manatal",
+    "slug": "inclusioncloud",
+    "slug_verificado": true,
+    "pool_url": "https://www.careers-page.com/inclusioncloud/apply",
+    "alcance": "Uruguay explícito (avisos con ubicación Montevideo, Fray Bentos y Florida, Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Endava",
+    "carreras": "https://www.endava.com/careers/jobs",
+    "ats": "smartrecruiters",
+    "slug": "endava",
+    "slug_verificado": true,
+    "pool_url": "https://join.smartrecruiters.com/Endava/dea380c4-601b-4bc8-a873-e391b4557d88-devops-infrastructure-cloud-pipeline-community",
+    "alcance": "Uruguay explícito (oficina en Montevideo; pero hoy 0 avisos con país Uruguay: AR 12, MX 3, CO 1, BR 1)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "10Pearls",
+    "carreras": "https://10pearls.com/latin-america-job-openings/",
+    "ats": "greenhouse",
+    "slug": "latin-america-job-openings",
+    "slug_verificado": true,
+    "pool_url": null,
+    "alcance": "LATAM (avisos 'LATAM'; el sitio nombra Costa Rica, Colombia, Perú, México, Argentina y Brasil, no Uruguay)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Making Sense",
+    "carreras": "https://makingsense.hiringroom.com/jobs",
+    "ats": "hiringroom",
+    "slug": "makingsense",
+    "slug_verificado": true,
+    "pool_url": "https://makingsense.hiringroom.com/jobs/get_vacancy/5ceecff748121c2e61be5b3d/candidates/new",
+    "alcance": "LATAM (equipos en 'US, Canada, and LatAm', oficinas en EE. UU. y Argentina)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "Virtasant",
+    "carreras": "https://virtasant.teamtailor.com/jobs",
+    "ats": "teamtailor",
+    "slug": "virtasant",
+    "slug_verificado": true,
+    "pool_url": "https://virtasant.teamtailor.com/connect",
+    "alcance": "LATAM (avisos 'Latin America', nombran Brasil, Chile, Colombia y México)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "ioet",
+    "carreras": "https://ioet.na.teamtailor.com/jobs",
+    "ats": "teamtailor",
+    "slug": "ioet",
+    "slug_verificado": true,
+    "pool_url": "https://ioet.na.teamtailor.com/connect",
+    "alcance": "Uruguay explícito (el filtro de ubicaciones del tablero incluye Uruguay entre ~17 países de LATAM)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "NaNLABS",
+    "carreras": "https://nanlabs.na.teamtailor.com/jobs",
+    "ats": "teamtailor",
+    "slug": "nanlabs",
+    "slug_verificado": false,
+    "pool_url": "https://nanlabs.na.teamtailor.com/connect",
+    "alcance": "LATAM (el filtro de ubicaciones del tablero dice 'LATAM'; empresa argentina)",
+    "pide_cuenta": "no"
+  },
+  {
+    "nombre": "BEON.tech",
+    "carreras": "https://beon.tech/remote-jobs/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://platform.beon.tech/engineers",
+    "alcance": "Uruguay explícito (el home muestra ingenieros en Montevideo; contratan en 23 países de Latinoamérica)",
+    "pide_cuenta": "sí"
+  },
+  {
+    "nombre": "ClickIT",
+    "carreras": "https://www.clickittech.com/careers/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verificado": false,
+    "pool_url": "https://www.clickittech.com/careers-form/",
+    "alcance": "LATAM ('Join Our LATAM Team'; oficinas en Saltillo y Monterrey, México)",
+    "pide_cuenta": "no"
+  }
+]

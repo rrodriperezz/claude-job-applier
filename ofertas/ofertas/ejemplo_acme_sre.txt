@@ -1,0 +1,22 @@
+Site Reliability Engineer
+Acme Cloud · Remote (LATAM)
+
+EJEMPLO: aviso inventado para probar postular.py.
+
+About the role
+We are looking for a Site Reliability Engineer to keep our platform reliable as we scale.
+You will own our Kubernetes clusters, define SLOs and alerting with Prometheus and Grafana,
+and lead incident response and postmortems.
+
+Requirements
+- 3+ years of experience as an SRE or DevOps engineer
+- Strong experience with Kubernetes and Docker in production
+- Monitoring and observability: Prometheus, Grafana, Datadog
+- Infrastructure as code with Terraform on AWS
+- Scripting in Python or Bash; Go is a plus
+- CI/CD pipelines (GitHub Actions or GitLab CI)
+- English B2 or higher; overlap with US Eastern time
+
+Nice to have
+- On-call experience
+- Security best practices (IAM, secrets management)
