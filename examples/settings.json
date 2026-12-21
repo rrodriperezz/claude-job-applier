@@ -1,0 +1,50 @@
+{
+  "_example": "EXAMPLE settings of a made-up candidate. The onboarding writes yours to me/settings.json; see ONBOARDING.md for what each field means.",
+  "candidate": {
+    "first_name": "Alex",
+    "last_name": "Example",
+    "email": "alex.example@example.com",
+    "phone": "+1 555 0100",
+    "phone_country": "United States (+1)",
+    "linkedin_url": "https://www.linkedin.com/in/your-username/",
+    "location": "Montevideo, Uruguay",
+    "timezone": "UTC-3",
+    "work_authorization": "Uruguayan citizen. No work permit or visa for the US or the EU.",
+    "notice_period": "Immediate"
+  },
+  "cv_upload_filename": "AlexExample-DevOps-CV.pdf",
+  "auto_submit": true,
+  "targets": {
+    "roles": ["DevOps Engineer", "Site Reliability Engineer", "Platform Engineer", "Cloud Engineer", "Infrastructure Engineer"],
+    "work_modes": "Remote open to LATAM or worldwide; hybrid or on-site only in Montevideo",
+    "skip": "Other roles (software, data, support), on-site or hybrid outside Uruguay, and remote jobs that require living in another country"
+  },
+  "salary": {
+    "remote": "USD 3,500/month",
+    "english_posting": "USD 4,000/month",
+    "local_net": "UYU 120,000/month",
+    "local_gross": "UYU 160,000/month",
+    "published_range": "Ask for the top of the range; if the number above falls inside the range, use that one"
+  },
+  "form_defaults": {
+    "country_if_missing": "Other South or Central America, or the closest LATAM option",
+    "availability": "Immediate (notice period: None)",
+    "contract_type": "Either works",
+    "us_eastern_overlap": "Full (UTC-3 covers 9 to 17 ET)",
+    "record_interviews": "Yes",
+    "gender_and_photo": "Leave blank",
+    "required_consents": "Check (they are needed to process the application)",
+    "talent_pool_or_marketing_opt_in": "Leave unchecked",
+    "cookies": "Reject non-essential"
+  },
+  "linkedin": {
+    "jobs_search_url": "https://www.linkedin.com/jobs/search-results/?keywords=DevOps%20Engineer%20or%20Site%20Reliability%20Engineer%20or%20Cloud%20Engineer%20or%20Infrastructure%20Engineer%2C%20hybrid%20or%20remote&geoId=91000011%2C100408775%2C100662341%2C100867946&f_TPR=r86400",
+    "easy_apply_daily_cap": 15,
+    "post_searches": ["devops latam", "senior devops remote latin america", "kubernetes latam hiring"]
+  },
+  "filters": {
+    "role_regex": "devops|\\bsre\\b|site reliab|platform eng|infrastructure|infra eng|cloud eng|cloud infra|cloud architect|devsecops|mlops|reliability",
+    "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|account exec|recruit|analyst|software engineer|frontend|full.?stack|data engineer|intern",
+    "open_location_regex": "latam|latin|south america|americas|uruguay|montevideo|anywhere|worldwide|global|^remote$|remote \\(global\\)"
+  }
+}

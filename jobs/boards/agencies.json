@@ -1,0 +1,582 @@
+[
+  {
+    "name": "Truelogic",
+    "careers_page": "https://www.truelogic.io/careers",
+    "ats": "ashby",
+    "slug": "truelogic",
+    "slug_verified": true,
+    "talent_pool_url": "https://jobs.ashbyhq.com/truelogic/df72bf39-0baf-4a6e-b1a5-c4e4a3599124",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "CodeRoad",
+    "careers_page": "https://coderoad.com/careers",
+    "ats": "greenhouse",
+    "slug": "coderoad",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Loka",
+    "careers_page": "https://www.loka.com/careers",
+    "ats": "greenhouse",
+    "slug": "lokainc",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Dev.Pro",
+    "careers_page": "https://career.dev.pro/open-positions/",
+    "ats": "workable",
+    "slug": "devpro",
+    "slug_verified": true,
+    "talent_pool_url": "https://apply.workable.com/devpro/j/6693164998/",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Azumo",
+    "careers_page": "https://azumo.com/join-our-team",
+    "ats": "workable",
+    "slug": "azumo",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "BetterWay Devs",
+    "careers_page": "https://jobs.betterway.dev/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://jobs.betterway.dev/job/always-open-software-engineers-talent-pool-24",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "CONFISA Staffing Services",
+    "careers_page": "https://careers.smartrecruiters.com/CONFISAINTERNATIONALGROUP",
+    "ats": "smartrecruiters",
+    "slug": "CONFISAINTERNATIONALGROUP",
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "unknown",
+    "needs_account": "no"
+  },
+  {
+    "name": "Ainamycs",
+    "careers_page": "desconocido",
+    "ats": "desconocido",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "unknown",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "Jobsity",
+    "careers_page": "https://careers.jobsity.com/",
+    "ats": "teamtailor",
+    "slug": "cc-jobs-jobsity",
+    "slug_verified": true,
+    "talent_pool_url": "https://cc-jobs-jobsity.na.teamtailor.com/connect",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Qubika",
+    "careers_page": "https://qubika.com/careers/",
+    "ats": "manatal",
+    "slug": "qubika",
+    "slug_verified": true,
+    "talent_pool_url": "https://qubika.com/careers/",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Nubity",
+    "careers_page": "https://nubity.com/careers/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://nubity.com/careers-page/job-application-form/",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Applaudo",
+    "careers_page": "https://applaudo.com/en/careers/",
+    "ats": "smartrecruiters",
+    "slug": "applaudostudios",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "no"
+  },
+  {
+    "name": "Coderio",
+    "careers_page": "https://www.coderio.com/contact/careers-enquiry/",
+    "ats": "lever",
+    "slug": "coderio",
+    "slug_verified": true,
+    "talent_pool_url": "https://www.coderio.com/contact/careers-enquiry/",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Launchpad Technologies",
+    "careers_page": "https://job-boards.greenhouse.io/launchpadtechnologiesinc",
+    "ats": "greenhouse",
+    "slug": "launchpadtechnologiesinc",
+    "slug_verified": true,
+    "talent_pool_url": "https://job-boards.greenhouse.io/launchpadtechnologiesinc/jobs/4710585006",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "BairesDev",
+    "careers_page": "https://www.bairesdev.com/join-us/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://applicants.bairesdev.com/",
+    "hires_in": "unknown",
+    "needs_account": "yes"
+  },
+  {
+    "name": "Svitla Systems",
+    "careers_page": "https://svitla.com/career/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "yes"
+  },
+  {
+    "name": "AssureSoft",
+    "careers_page": "https://www.assuresoft.com/careers/open-positions",
+    "ats": "greenhouse",
+    "slug": "assuresoften",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Wizeline",
+    "careers_page": "https://www.wizeline.ai/careers/",
+    "ats": "greenhouse",
+    "slug": "wizeline",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "no"
+  },
+  {
+    "name": "Howdy",
+    "careers_page": "https://www.howdylatam.com/careers",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "Lumenalta",
+    "careers_page": "https://lumenalta.com/remote-jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "Nearsure (hoy Nortal)",
+    "careers_page": "https://careers.nortal.com/latam",
+    "ats": "greenhouse",
+    "slug": "nortal",
+    "slug_verified": true,
+    "talent_pool_url": "https://nortal.career.page/talent-community/talentcommunity/form",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Sur Global (Sur)",
+    "careers_page": "https://hiresur.com/careers",
+    "ats": "workable",
+    "slug": "surglobal",
+    "slug_verified": true,
+    "talent_pool_url": "https://apply.workable.com/surglobal/",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Scale Army",
+    "careers_page": "https://careers.scalearmy.com/",
+    "ats": "ashby",
+    "slug": "Scale Army Careers",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Strider",
+    "careers_page": "https://www.onstrider.com/jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://app.onstrider.com/join",
+    "hires_in": "latam",
+    "needs_account": "yes"
+  },
+  {
+    "name": "Tecla",
+    "careers_page": "https://app.tecla.io/jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://app.tecla.io/t/signup",
+    "hires_in": "uruguay",
+    "needs_account": "yes"
+  },
+  {
+    "name": "Revelo",
+    "careers_page": "https://www.revelo.com/work",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://app.careers.revelo.com/",
+    "hires_in": "uruguay",
+    "needs_account": "yes"
+  },
+  {
+    "name": "Software Mind",
+    "careers_page": "https://softwaremind.com/careers/",
+    "ats": "smartrecruiters",
+    "slug": "softwaremind",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "AltexSoft",
+    "careers_page": "https://www.altexsoft.com/careers/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://www.altexsoft.com/careers/#contact-us",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "N-iX",
+    "careers_page": "https://careers.n-ix.com/",
+    "ats": "greenhouse",
+    "slug": "nix",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Softtek",
+    "careers_page": "https://softtek.eightfold.ai/careers",
+    "ats": "eightfold",
+    "slug": "softtek.com",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "Globant",
+    "careers_page": "https://career.globant.com/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "AgileEngine",
+    "careers_page": "https://join.agileengine.com/open-positions/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "yes"
+  },
+  {
+    "name": "Encora (hoy Coforge)",
+    "careers_page": "https://job-boards.greenhouse.io/encora10",
+    "ats": "greenhouse",
+    "slug": "encora10",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "no"
+  },
+  {
+    "name": "Gorilla Logic",
+    "careers_page": "https://gorillalogic.com/careers/open-roles/",
+    "ats": "bamboohr",
+    "slug": "gorillalogic",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "no"
+  },
+  {
+    "name": "Avenue Code (hoy AI/R)",
+    "careers_page": "https://aircompany.ai/en/about/open-opportunities.html",
+    "ats": "desconocido",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://www.linkedin.com/company/airevolutioncompany/jobs/",
+    "hires_in": "unknown",
+    "needs_account": "yes"
+  },
+  {
+    "name": "Unosquare",
+    "careers_page": "https://people.unosquare.com/jobs",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "some-countries",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "Blue Coding",
+    "careers_page": "https://talent.bluecoding.com/",
+    "ats": "lever",
+    "slug": "bluecoding",
+    "slug_verified": true,
+    "talent_pool_url": "https://talent.bluecoding.com/start",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Oowlish",
+    "careers_page": "https://jobs.lever.co/oowlish",
+    "ats": "lever",
+    "slug": "oowlish",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Near",
+    "careers_page": "https://jobs.hirewithnear.com/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "yes"
+  },
+  {
+    "name": "South",
+    "careers_page": "https://www.hireinsouth.com/jobs",
+    "ats": "recruiterflow",
+    "slug": "south",
+    "slug_verified": true,
+    "talent_pool_url": "https://recruiterflow.com/south/jobs/852",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Vintti",
+    "careers_page": "https://careers.vintti.com/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://careers.vintti.com/",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Teracloud",
+    "careers_page": "https://www.teracloud.io/join-us",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://www.teracloud.io/join-us#contact",
+    "hires_in": "unknown",
+    "needs_account": "no"
+  },
+  {
+    "name": "DinoCloud",
+    "careers_page": "https://dinocloud.com/careers/",
+    "ats": "desconocido",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "unknown",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "Caylent",
+    "careers_page": "https://caylent.com/careers",
+    "ats": "greenhouse",
+    "slug": "caylent",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Sophilabs",
+    "careers_page": "https://sophilabs.com/careers",
+    "ats": "recruitee",
+    "slug": "sophilabs",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Arionkoder",
+    "careers_page": "https://job-boards.greenhouse.io/arionkoder",
+    "ats": "greenhouse",
+    "slug": "arionkoder",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Ensolvers",
+    "careers_page": "https://www.ensolvers.com/become-a-solver",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "unknown",
+    "needs_account": "unknown"
+  },
+  {
+    "name": "Hexacta (hoy GlobalLogic LATAM)",
+    "careers_page": "https://www.globallogic.com/latam/career-search-page/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Distillery",
+    "careers_page": "https://distillery.com/open-positions/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Inclusion Cloud",
+    "careers_page": "https://inclusioncloud.com/about/apply-for-jobs",
+    "ats": "manatal",
+    "slug": "inclusioncloud",
+    "slug_verified": true,
+    "talent_pool_url": "https://www.careers-page.com/inclusioncloud/apply",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "Endava",
+    "careers_page": "https://www.endava.com/careers/jobs",
+    "ats": "smartrecruiters",
+    "slug": "endava",
+    "slug_verified": true,
+    "talent_pool_url": "https://join.smartrecruiters.com/Endava/dea380c4-601b-4bc8-a873-e391b4557d88-devops-infrastructure-cloud-pipeline-community",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "10Pearls",
+    "careers_page": "https://10pearls.com/latin-america-job-openings/",
+    "ats": "greenhouse",
+    "slug": "latin-america-job-openings",
+    "slug_verified": true,
+    "talent_pool_url": null,
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Making Sense",
+    "careers_page": "https://makingsense.hiringroom.com/jobs",
+    "ats": "hiringroom",
+    "slug": "makingsense",
+    "slug_verified": true,
+    "talent_pool_url": "https://makingsense.hiringroom.com/jobs/get_vacancy/5ceecff748121c2e61be5b3d/candidates/new",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "Virtasant",
+    "careers_page": "https://virtasant.teamtailor.com/jobs",
+    "ats": "teamtailor",
+    "slug": "virtasant",
+    "slug_verified": true,
+    "talent_pool_url": "https://virtasant.teamtailor.com/connect",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "ioet",
+    "careers_page": "https://ioet.na.teamtailor.com/jobs",
+    "ats": "teamtailor",
+    "slug": "ioet",
+    "slug_verified": true,
+    "talent_pool_url": "https://ioet.na.teamtailor.com/connect",
+    "hires_in": "uruguay",
+    "needs_account": "no"
+  },
+  {
+    "name": "NaNLABS",
+    "careers_page": "https://nanlabs.na.teamtailor.com/jobs",
+    "ats": "teamtailor",
+    "slug": "nanlabs",
+    "slug_verified": false,
+    "talent_pool_url": "https://nanlabs.na.teamtailor.com/connect",
+    "hires_in": "latam",
+    "needs_account": "no"
+  },
+  {
+    "name": "BEON.tech",
+    "careers_page": "https://beon.tech/remote-jobs/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://platform.beon.tech/engineers",
+    "hires_in": "uruguay",
+    "needs_account": "yes"
+  },
+  {
+    "name": "ClickIT",
+    "careers_page": "https://www.clickittech.com/careers/",
+    "ats": "propio",
+    "slug": null,
+    "slug_verified": false,
+    "talent_pool_url": "https://www.clickittech.com/careers-form/",
+    "hires_in": "latam",
+    "needs_account": "no"
+  }
+]

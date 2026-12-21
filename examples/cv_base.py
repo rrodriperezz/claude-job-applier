@@ -1,48 +1,39 @@
 # -*- coding: utf-8 -*-
 """
-Base CV in English. EXAMPLE: "Alex Ejemplo" is a made-up person.
+Base CV. EXAMPLE: "Alex Example" is a made-up person; the onboarding writes
+yours to me/cv_base.py.
 
-Each CV written for a job posting inherits from here and overrides the headline,
-profile and skills (see POSTULAR.md, "Armar el CV"):
+Every CV written for a posting inherits from here and overrides the headline,
+summary and skills (see APPLYING.md, "Writing the CV"):
 
-    from datos_base_en import EXPERIENCIA, FORMACION, CONTACTO, NOMBRE, ETIQUETAS
+    from cv_base import CONTACT, EDUCATION, EXPERIENCE, LANGUAGES, NAME
 
-Se renderiza con:  python build_cv.py datos_base_en --ats
+Render with:  python generator/build_cv.py cv_base --ats
 """
 
-ARCHIVO_SALIDA = "AlexEjemploCV-Base-EN.pdf"
-ARCHIVO_SALIDA_ATS = "AlexEjemplo-CV-DevOps-EN.pdf"
-ESCALA_ATS = 1.0
+OUTPUT_FILE = "AlexExampleCV-Base.pdf"
+OUTPUT_FILE_ATS = "AlexExample-CV-DevOps.pdf"
+ATS_SCALE = 1.0
 
-ETIQUETAS = {
-    "competencias": "Skills",
-    "idiomas": "Languages",
-    "actividades": "Activities",
-    "experiencia": "Professional Experience",
-    "formacion": "Education &amp; Certifications",
-    "perfil": "Profile",
-    "competencias_ats": "Technical Skills",
-}
+NAME = "Alex Example"
+HEADLINE = "DevOps Engineer · AWS · Terraform · Kubernetes · CI/CD"
 
-NOMBRE = "Alex Ejemplo"
-TITULAR = "DevOps Engineer · AWS · Terraform · Kubernetes · CI/CD"
-
-CONTACTO = [
-    "alex.ejemplo@example.com",
+CONTACT = [
+    "alex.example@example.com",
     "+1 555 0100",
-    "linkedin.com/in/tu-usuario/",
+    "linkedin.com/in/your-username/",
     "Montevideo, Uruguay · Remote",
 ]
 
-PERFIL = (
+SUMMARY = (
     "DevOps engineer with <b>4+ years</b> running production infrastructure in "
-    "banking and cloud consulting. At Banco Ejemplo I designed the <b>GitLab CI/CD "
+    "banking and cloud consulting. At Example Bank I designed the <b>GitLab CI/CD "
     "platform for 30 services</b> and cut deploy time from 40 to 8 minutes. "
     "Previously managed <b>AWS infrastructure for 6 clients</b> with Terraform and "
     "Ansible. <b>AWS Certified Solutions Architect – Associate</b>."
 )
 
-COMPETENCIAS = [
+SKILLS = [
     ("AWS", 4),
     ("Terraform", 4),
     ("Kubernetes", 4),
@@ -58,15 +49,15 @@ COMPETENCIAS = [
     ("Incident response &amp; RCA", 5),
 ]
 
-IDIOMAS = [("Spanish", "Native"), ("English", "Advanced (B2-C1)")]
-ACTIVIDADES = []
+LANGUAGES = [("Spanish", "Native"), ("English", "Advanced (B2-C1)")]
+ACTIVITIES = []
 
-EXPERIENCIA = [
+EXPERIENCE = [
     {
-        "puesto": "DevOps Engineer",
-        "empresa": "Banco Ejemplo",
-        "ubicacion": "Montevideo, Uruguay · Hybrid",
-        "fechas": "05/2023 – Present",
+        "title": "DevOps Engineer",
+        "company": "Example Bank",
+        "location": "Montevideo, Uruguay · Hybrid",
+        "dates": "05/2023 – Present",
         "bullets": [
             "Designed <b>GitLab CI/CD pipelines for 30 services</b>, cutting deploy "
             "time from 40 to 8 minutes.",
@@ -80,10 +71,10 @@ EXPERIENCIA = [
         ],
     },
     {
-        "puesto": "Cloud Engineer",
-        "empresa": "NubeCo",
-        "ubicacion": "Montevideo, Uruguay · Remote",
-        "fechas": "03/2021 – 04/2023",
+        "title": "Cloud Engineer",
+        "company": "CloudCo",
+        "location": "Montevideo, Uruguay · Remote",
+        "dates": "03/2021 – 04/2023",
         "bullets": [
             "Managed <b>AWS infrastructure for 6 clients</b> with Terraform (EC2, "
             "VPC, IAM, ELB, S3).",
@@ -97,7 +88,7 @@ EXPERIENCIA = [
     },
 ]
 
-FORMACION = [
+EDUCATION = [
     "<b>AWS Certified Solutions Architect – Associate</b> (valid through 2027)",
-    "BSc in Information Systems – Universidad Ejemplo, in progress",
+    "BSc in Information Systems – Example University, in progress",
 ]

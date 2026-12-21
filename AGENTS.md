@@ -1,104 +1,114 @@
 # AGENTS.md
 
-Guía para Codex y otros agentes en este repo (igual que CLAUDE.md). Documentación y comentarios
-en español.
+Guidance for Codex and other agents in this repository (same as CLAUDE.md).
 
-## Qué es esto
+## What this is
 
-Un sistema para postular a empleos con un CV distinto por aviso. Un solo diseño de
-PDF, muchos contenidos. El valor está en las reglas de contenido, no en el código.
+A system to apply for jobs with a different CV per posting, driven by the
+`apply-to-jobs` skill (`skill/apply-to-jobs/SKILL.md`). One PDF design, many
+contents. The value is in the content rules, not in the code.
 
-Cuatro archivos de criterio, y cuál manda en qué:
+The criteria files, and what each one rules:
 
-| Archivo | Responde |
+| File | Answers |
 |---|---|
-| `PERFIL.md` | **Qué** se puede decir: inventario y honestidad. Manda sobre los otros. |
-| `RECLUTAMIENTO.md` | **Cómo** se dice: eye-tracking, layout, verbos, números. |
-| `MERCADO.md` | **En qué orden**: frecuencia de demanda medida sobre 250 avisos. |
-| `POSTULAR.md` | **Cómo se postula**: encuadre, sueldo, formularios, cada plataforma. |
+| `me/PROFILE.md` | **What** can be said: inventory and honesty. Rules over the others. |
+| `RECRUITING.md` | **How** to say it: eye-tracking, layout, verbs, numbers. |
+| `MARKET.md` | **In what order**: demand measured over 250 postings. |
+| `APPLYING.md` | **How to apply**: framing, salary, forms, every platform. |
+| `ONBOARDING.md` | **How to set up a new user** from their CV and LinkedIn. |
 
-**Regla que gobierna todo: nada entra a un CV si no es verdad.** Si un aviso pide
-algo que el candidato no tiene, se reporta como hueco y se omite. El encuadre
-favorable de `POSTULAR.md` ("Cuánto inflar") nunca toca hechos verificables.
+**The rule that governs everything: nothing goes into a CV unless it is
+true.** If a posting asks for something the candidate lacks, it is reported as
+a gap and left out. The favorable framing of APPLYING.md ("How much to
+stretch") never touches verifiable facts.
 
-`PERFIL.md` e `inventario.py` son referencia, no un filtro: que algo no figure ahí
-no lo bloquea si el candidato confirma en la conversación que es real.
+`PROFILE.md` and `inventory.py` are a reference, not a filter: something
+missing there is not blocked if the user confirms in the conversation that it is
+real.
 
-**Los datos de este repo son de ejemplo** (Alex Ejemplo, una persona inventada).
-Quien lo clona los reemplaza con los suyos en `PERFIL.md`, `generador/inventario.py`,
-`generador/datos_base_*.py` y las tablas "Sueldo" y "Datos fijos" de `POSTULAR.md`.
+## Where the data lives
 
-## Entorno
+- `me/` (git-ignored): the user's profile, settings, inventory, base CV, one CV
+  module per application (`me/cvs/`), the log of postings read (`seen.jsonl`)
+  and the LinkedIn contacts database (`contacts.db`). Created by the
+  onboarding. **Never commit it and never copy its content into tracked files.**
+- `examples/`: the same files for Alex Example, a made-up candidate. Every
+  script falls back to it while `me/PROFILE.md` does not exist
+  (`generator/paths.py`). Keep it fictional.
+- `out/` (git-ignored): the generated PDFs.
 
-`.venv` en la raíz con `uv`, versiones en `requirements.txt` (`reportlab`;
-`pypdfium2` sólo para pasar el PDF a PNG y mirarlo):
+## Environment
+
+`.venv` at the root with `uv`, versions pinned in `requirements.txt`
+(`reportlab`; `pypdfium2` only to render a PDF to PNG and look at it):
 
 ```bash
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-En Windows el intérprete es `.venv/Scripts/python`.
+On Windows the interpreter is `.venv/Scripts/python`.
 
-Fuente: `build_cv.py` busca Segoe UI en `generador/fuentes/` y en la carpeta de
-fuentes de Windows; si no está, usa DejaVu Sans (Linux) o Helvetica. Cambiar de
-fuente cambia las métricas: el chequeo de "entra en una página" vale para la
-fuente con la que se generó. `generador/fuentes/` no se versiona.
+Font: `build_cv.py` looks for Segoe UI in `generator/fonts/` and the Windows
+fonts folder; otherwise it uses DejaVu Sans (Linux) or Helvetica. Changing the
+font changes the metrics: "fits on one page" holds for the font the PDF was
+built with. `generator/fonts/` is not versioned.
 
-No hay tests ni linter. La verificación es visual: abrir el PDF generado.
+There are no tests or linter. Verification is visual: open the generated PDF.
 
-## Comandos
+## Commands
 
-Desde `generador/` (las rutas de ofertas son relativas al cwd), con el Python del
-venv:
+From the repo root, with the venv's Python:
 
 ```bash
-python build_cv.py                          # usa datos.py
-python build_cv.py datos_base_en --ats      # un datos_*.py puntual, una columna
-python build_cv.py datos_base_en --pro      # variante sobria de una columna
-python build_cv.py --todos                  # regenera todos los datos*.py (dos columnas)
-python postular.py ../ofertas/ofertas/ejemplo_acme_sre.txt                 # analiza + genera datos_*.py + PDF
-python postular.py ../ofertas/ofertas/ejemplo_acme_sre.txt --solo-analisis # sólo el informe
-python postular.py --lote ../ofertas/ofertas/                              # ranking de una carpeta
+python generator/check_setup.py                       # READY, or what the onboarding still needs
+python generator/build_cv.py cv_base --ats            # one data module, one column (the one to send)
+python generator/build_cv.py cv_base --pro            # sober one-column variant
+python generator/build_cv.py --all --ats              # every cv_*.py of the active profile
+python generator/analyze.py examples/postings/acme_sre.txt               # report + CV module + PDF
+python generator/analyze.py examples/postings/acme_sre.txt --report-only
+python jobs/boards/watch.py --days 7                  # new openings on company boards
+python jobs/boards/hn.py                              # this month's HN "Who is hiring?"
 ```
 
-Cuando el contenido no entra en una página, `build_cv.py` sale con código 1 en el
-layout de dos columnas y en `--pro`. **`--ats` no**: sólo imprime `AVISO: el CV
-ocupa N paginas` y sale con 0, así que hay que leer la salida. Con `--ats` la
-solución habitual es bajar `ESCALA_ATS`. Un archivo de datos que no existe sale
-con código 2.
+When the content does not fit on one page, `build_cv.py` exits with 1 in the
+two-column layout and in `--pro`. **`--ats` does not**: it only prints
+`WARNING: the CV takes N pages` and exits with 0, so read the output. With
+`--ats` the usual fix is lowering `ATS_SCALE`. A data module that cannot be
+imported exits with 2.
 
-## Arquitectura
+## Architecture
 
-| Archivo | Rol |
+| File | Role |
 |---|---|
-| `generador/build_cv.py` | Sólo diseño. Tres renderizadores sobre el mismo archivo de datos: `construir()` (dos columnas, foto, estrellas), `construir_ats()` (una columna; **el de trabajo**) y `construir_pro()` (una columna sobria). |
-| `generador/datos_*.py` | Lo único que se edita por postulación: `TITULAR`, `PERFIL`, `COMPETENCIAS`, `EXPERIENCIA`, `FORMACION`… |
-| `generador/inventario.py` | `PERFIL.md` en estructuras que lee `postular.py`: tecnologías con nivel y alias, banco de bullets, huecos y filtros duros. |
-| `generador/postular.py` | Analizador: ordena las tecnologías por la posición en que aparecen en el aviso, elige bullets y genera un `datos_<slug>.py`. **Pisa ese archivo sin preguntar**: usar `--slug`. |
-| `ofertas/tableros/vigilar.py` | Lee las APIs públicas de Greenhouse, Ashby, Lever y Workable de `empresas.json` y lista los puestos nuevos del rol. |
-| `ofertas/tableros/hn.py` | Filtra el hilo mensual "Who is hiring?" de Hacker News. |
-| `ofertas/linkedin/*.js` | Se pegan en `javascript_tool` de Claude in Chrome para leer búsquedas de empleos y de posts. |
-| `ofertas/linkedin/vistos.jsonl` | Registro de todo aviso leído (enviado, pendiente o descartado). |
-| `ofertas/linkedin/contactos.py` | Base SQLite de posts que piden mensaje privado; fuera de git. |
-| `skill/postular-linkedin/SKILL.md` | La skill de Claude Code que orquesta todo. |
+| `generator/paths.py` | Which profile is active (`me/` or `examples/`), where data modules are searched (`me/cvs/`, `me/`, `examples/`), where PDFs go (`out/`). |
+| `generator/build_cv.py` | Design only. Three renderers over the same data module: `build()` (two columns, photo, stars), `build_ats()` (one column; **the one to send**) and `build_pro()` (sober one column). |
+| `cv_*.py` data modules | The only thing edited per application: `HEADLINE`, `SUMMARY`, `SKILLS`, `EXPERIENCE`, `EDUCATION`… |
+| `inventory.py` | `PROFILE.md` as structures for `analyze.py`: technologies with level and aliases, a bullet bank per job, gaps and hard filters. |
+| `generator/analyze.py` | Ranks a posting against the inventory and drafts `me/cvs/cv_<slug>.py`. **Overwrites that file without asking**: use `--slug`. |
+| `generator/check_setup.py` | Checks that `me/` is complete and has no example values left. |
+| `jobs/boards/watch.py`, `hn.py` | Company job board APIs (Greenhouse, Ashby, Lever, Workable) and Hacker News. Standard library only. |
+| `jobs/linkedin/*.js` | Pasted into Claude in Chrome's `javascript_tool` to read job and post searches. |
+| `jobs/linkedin/seen.py`, `contacts.py` | The log of postings read and the DM contacts database. |
 
-**Al agregar una tecnología hay que tocar `PERFIL.md` y `inventario.py`.**
+**When adding a technology, update `PROFILE.md` and `inventory.py`.**
 
-### Convención de los `datos_*.py`
+### Data module conventions
 
-- **Generados** por `postular.py`: docstring que arranca con `GENERADO por
-  postular.py — revisar antes de mandar`.
-- **Escritos a mano**: docstring con el aviso, los huecos frente a `PERFIL.md` y,
-  después del envío, la línea "Enviado el …". Ese registro explica por qué un CV
-  dice lo que dice: al editar uno, actualizar el docstring, no borrarlo.
+- **Generated** by `analyze.py`: docstring starting with `GENERATED by
+  analyze.py — review before sending`.
+- **Written by hand**: docstring with the posting, the gaps against
+  `PROFILE.md` and, after sending, the "Sent on …" line. That record explains
+  why a CV says what it says: when editing one, update the docstring, do not
+  delete it.
 
-El texto pasa por el parser de `Paragraph` de reportlab: lleva `&amp;` en vez de
-`&`, y acepta `<b>` e `<i>`.
+Text goes through reportlab's `Paragraph` parser: write `&amp;` instead of `&`;
+`<b>` and `<i>` work.
 
-## Detalles que muerden
+## Gotchas
 
-- **Los PDFs se escriben en `generador/`**: `ARCHIVO_SALIDA` es un nombre pelado.
-- `--todos` pisa los PDFs: probar con un archivo puntual.
-- La primera línea del `.txt` de un aviso tiene que ser el título del puesto:
-  `postular.py` la usa sola para el encaje de rol.
-- `ANIOS_DEVOPS` en `inventario.py` envejece solo: actualizarlo con el tiempo.
+- A posting `.txt` must have the job title on its first line: `analyze.py` uses
+  it alone for role fit.
+- `--all` overwrites the PDFs in `out/`.
+- `YEARS_IN_ROLE` in `inventory.py` ages by itself: update it over time.
+- Keep the documentation and code comments in English.

@@ -1,7 +1,7 @@
 Site Reliability Engineer
 Acme Cloud · Remote (LATAM)
 
-EJEMPLO: aviso inventado para probar postular.py.
+EXAMPLE: a made-up posting to try analyze.py.
 
 About the role
 We are looking for a Site Reliability Engineer to keep our platform reliable as we scale.
