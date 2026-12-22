@@ -236,6 +236,11 @@ def main():
     p.add_argument("--report-only", action="store_true")
     args = p.parse_args()
 
+    if args.posting and not os.path.isfile(args.posting):
+        p.error(f"no such file: {args.posting}")
+    if args.posting and not args.report_only:
+        paths.use_venv()
+
     if paths.using_examples():
         print("(using the example profile in examples/: run the onboarding to use yours)")
 
@@ -261,6 +266,8 @@ def main():
 
     with open(args.posting, encoding="utf-8") as fh:
         text = fh.read()
+    if not text.strip():
+        p.error(f"{args.posting} is empty: paste the posting there, title on the first line")
     a = analyze(text)
     slug = args.slug or os.path.splitext(os.path.basename(args.posting))[0]
     report(slug, a)

@@ -13,6 +13,12 @@ import os
 import runpy
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import paths  # noqa: E402
+
+paths.use_venv()
+
 _exists = os.path.exists
 # Without the .ttf files, build_cv falls back to Helvetica.
 os.path.exists = lambda p: False if str(p).endswith(".ttf") else _exists(p)

@@ -1,0 +1,99 @@
+{
+  "_about": "Starting filters per field and region, used by generator/init_profile.py. The regular expressions match job titles and places, case-insensitive, and go to me/settings.json; own_roles and other_roles go to me/inventory.py. Edit your copy in me/, not this file.",
+  "fields": {
+    "devops": {
+      "roles": ["DevOps Engineer", "Site Reliability Engineer", "Platform Engineer", "Cloud Engineer", "Infrastructure Engineer"],
+      "searches": ["devops", "site reliability engineer", "kubernetes"],
+      "role_regex": "devops|\\bsre\\b|site reliab|platform eng|infrastructure|infra eng|cloud eng|cloud infra|cloud architect|devsecops|mlops|reliability",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|account exec|recruit|analyst|software engineer|front.?end|full.?stack|data engineer|\\bintern(ship)?\\b",
+      "own_roles": ["devops", "sre", "site reliability", "platform engineer", "cloud engineer", "infrastructure engineer"],
+      "other_roles": ["data engineer", "full stack", "fullstack", "frontend", "front-end", "backend", "software engineer", "ml engineer", "data scientist", "qa engineer"]
+    },
+    "backend": {
+      "roles": ["Backend Developer", "Backend Engineer", "Software Engineer"],
+      "searches": ["backend developer", "backend engineer", "software engineer"],
+      "role_regex": "back.?end|software (eng|dev)|(python|java|golang|go|node(\\.?js)?|\\.net|c#|php|ruby|rust|scala|kotlin) (eng|dev)|api (eng|dev)",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|account exec|recruit|front.?end|full.?stack|mobile|\\bios\\b|android|embedded|firmware|data (eng|scien)|machine learning|\\bml\\b|devops|\\bsre\\b|\\bqa\\b|\\btest|\\bintern(ship)?\\b",
+      "own_roles": ["backend", "back-end", "back end", "software engineer", "software developer", "api engineer"],
+      "other_roles": ["frontend", "front-end", "mobile", "ios", "android", "data engineer", "data scientist", "devops", "sre", "qa engineer", "ml engineer"]
+    },
+    "frontend": {
+      "roles": ["Frontend Developer", "Frontend Engineer", "React Developer"],
+      "searches": ["frontend developer", "react developer", "ui engineer"],
+      "role_regex": "front.?end|\\bui (eng|dev)|web (eng|dev)|(react|vue|angular|javascript|typescript)(\\.?js)? (eng|dev)",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|recruit|back.?end|full.?stack|react native|mobile|\\bios\\b|android|data|devops|\\bqa\\b|\\btest|\\bintern(ship)?\\b",
+      "own_roles": ["frontend", "front-end", "front end", "ui engineer", "web developer", "react developer"],
+      "other_roles": ["backend", "back-end", "data engineer", "devops", "mobile", "ios", "android", "qa engineer", "designer"]
+    },
+    "fullstack": {
+      "roles": ["Full Stack Developer", "Full Stack Engineer", "Software Engineer"],
+      "searches": ["full stack developer", "fullstack engineer", "software engineer"],
+      "role_regex": "full.?stack|software (eng|dev)|web (eng|dev)|product eng",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|recruit|mobile|\\bios\\b|android|embedded|firmware|data (eng|scien)|machine learning|\\bml\\b|devops|\\bsre\\b|\\bqa\\b|\\btest|\\bintern(ship)?\\b",
+      "own_roles": ["full stack", "fullstack", "full-stack", "software engineer", "software developer", "web developer"],
+      "other_roles": ["data engineer", "data scientist", "devops", "sre", "mobile", "ios", "android", "qa engineer", "ml engineer"]
+    },
+    "mobile": {
+      "roles": ["Mobile Developer", "iOS Developer", "Android Developer"],
+      "searches": ["mobile developer", "react native developer", "flutter developer"],
+      "role_regex": "mobile|\\bios\\b|android|react native|flutter|swift|kotlin",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|recruit|marketing|\\bqa\\b|\\btest|designer|\\bintern(ship)?\\b",
+      "own_roles": ["mobile", "ios", "android", "react native", "flutter"],
+      "other_roles": ["backend", "frontend", "front-end", "data engineer", "devops", "qa engineer"]
+    },
+    "data": {
+      "roles": ["Data Engineer", "Analytics Engineer", "Data Analyst", "Data Scientist"],
+      "searches": ["data engineer", "analytics engineer", "data analyst"],
+      "role_regex": "data (eng|analy|scien|platform|warehouse|architect)|analytics eng|\\betl\\b|\\bbi (dev|eng|analy)|business intelligence|big data",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|recruit|data cent(er|re)|data entry|front.?end|\\bintern(ship)?\\b",
+      "own_roles": ["data engineer", "analytics engineer", "data analyst", "data scientist", "bi developer", "etl developer"],
+      "other_roles": ["software engineer", "backend", "frontend", "full stack", "devops", "sre", "qa engineer"]
+    },
+    "ml": {
+      "roles": ["Machine Learning Engineer", "AI Engineer", "MLOps Engineer"],
+      "searches": ["machine learning engineer", "ai engineer", "llm engineer"],
+      "role_regex": "machine learning|\\bml (eng|ops)|mlops|\\bai (eng|dev)|applied scientist|\\bllm|\\bnlp\\b|computer vision|deep learning",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|recruit|annotat|trainer|\\bintern(ship)?\\b",
+      "own_roles": ["machine learning", "ml engineer", "ai engineer", "mlops", "applied scientist"],
+      "other_roles": ["frontend", "backend", "full stack", "data analyst", "devops", "qa engineer"]
+    },
+    "qa": {
+      "roles": ["QA Engineer", "QA Automation Engineer", "SDET"],
+      "searches": ["qa automation", "qa engineer", "sdet"],
+      "role_regex": "\\bqa\\b|quality (assurance|eng)|\\bsdet\\b|test (automation|eng|analyst)|automation test",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|recruit|manufactur|hardware|\\bintern(ship)?\\b",
+      "own_roles": ["qa", "quality assurance", "sdet", "test engineer", "test automation"],
+      "other_roles": ["software engineer", "backend", "frontend", "data engineer", "devops"]
+    },
+    "security": {
+      "roles": ["Security Engineer", "Application Security Engineer", "SOC Analyst"],
+      "searches": ["security engineer", "application security", "cybersecurity"],
+      "role_regex": "security|appsec|infosec|cyber|penetration|pentest|\\bsoc (analyst|eng)|threat|devsecops",
+      "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|account exec|recruit|guard|social security|\\bintern(ship)?\\b",
+      "own_roles": ["security engineer", "security analyst", "appsec", "cybersecurity", "soc analyst", "penetration tester"],
+      "other_roles": ["software engineer", "backend", "frontend", "data engineer", "devops", "qa engineer"]
+    }
+  },
+  "regions": {
+    "latam": {
+      "search_word": "latam",
+      "open_location_regex": "latam|latin|south america|americas|anywhere|worldwide|global|^remote$",
+      "closed_regions": ["us", "usa", "u.s.", "united states", "canada", "north america", "eu", "europe", "emea", "uk", "united kingdom", "apac", "india"]
+    },
+    "north-america": {
+      "search_word": "remote",
+      "open_location_regex": "united states|\\busa?\\b|canada|north america|americas|anywhere|worldwide|global|^remote$",
+      "closed_regions": ["eu", "europe", "emea", "uk", "united kingdom", "latam", "latin america", "apac", "india"]
+    },
+    "europe": {
+      "search_word": "remote europe",
+      "open_location_regex": "europe|\\beu\\b|emea|anywhere|worldwide|global|^remote$",
+      "closed_regions": ["us", "usa", "u.s.", "united states", "canada", "north america", "latam", "latin america", "apac", "india"]
+    },
+    "worldwide": {
+      "search_word": "remote worldwide",
+      "open_location_regex": "anywhere|worldwide|global|^remote$",
+      "closed_regions": ["us", "usa", "u.s.", "united states", "canada", "north america", "eu", "europe", "emea", "uk", "united kingdom", "latam", "latin america", "apac", "india"]
+    }
+  }
+}

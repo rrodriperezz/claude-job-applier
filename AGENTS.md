@@ -5,7 +5,8 @@ Guidance for Codex and other agents in this repository (same as CLAUDE.md).
 ## What this is
 
 A system to apply for jobs with a different CV per posting, driven by the
-`apply-to-jobs` skill (`skill/apply-to-jobs/SKILL.md`). One PDF design, many
+`apply-to-jobs` skill (`.claude/skills/apply-to-jobs/SKILL.md`, which Claude
+Code loads by itself in this folder). One PDF design, many
 contents. The value is in the content rules, not in the code.
 
 The criteria files, and what each one rules:
@@ -40,14 +41,11 @@ real.
 
 ## Environment
 
-`.venv` at the root with `uv`, versions pinned in `requirements.txt`
-(`reportlab`; `pypdfium2` only to render a PDF to PNG and look at it):
-
-```bash
-uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
-```
-
-On Windows the interpreter is `.venv/Scripts/python`.
+`python install.py` creates `.venv` at the root (with `uv`, or with `venv` and
+`pip` when there is no `uv`) and installs `requirements.txt`: `reportlab`, and
+`pypdfium2` to read PDFs and render them to PNG. Any Python runs the scripts:
+the ones that need ReportLab hand over to `.venv` (`use_venv()` in
+`generator/paths.py`), so there is nothing to activate.
 
 Font: `build_cv.py` looks for Segoe UI in `generator/fonts/` and the Windows
 fonts folder; otherwise it uses DejaVu Sans (Linux) or Helvetica. Changing the
@@ -58,10 +56,12 @@ There are no tests or linter. Verification is visual: open the generated PDF.
 
 ## Commands
 
-From the repo root, with the venv's Python:
+From the repo root:
 
 ```bash
-python generator/check_setup.py                       # READY, or what the onboarding still needs
+python generator/check_setup.py                       # READY, or what is still missing
+python generator/init_profile.py --list               # field and region presets for a new me/
+python generator/read_cv.py path/to/cv.pdf            # text of a CV (PDF, DOCX, TXT)
 python generator/build_cv.py cv_base --ats            # one data module, one column (the one to send)
 python generator/build_cv.py cv_base --pro            # sober one-column variant
 python generator/build_cv.py --all --ats              # every cv_*.py of the active profile
@@ -86,7 +86,10 @@ imported exits with 2.
 | `cv_*.py` data modules | The only thing edited per application: `HEADLINE`, `SUMMARY`, `SKILLS`, `EXPERIENCE`, `EDUCATION`… |
 | `inventory.py` | `PROFILE.md` as structures for `analyze.py`: technologies with level and aliases, a bullet bank per job, gaps and hard filters. |
 | `generator/analyze.py` | Ranks a posting against the inventory and drafts `me/cvs/cv_<slug>.py`. **Overwrites that file without asking**: use `--slug`. |
-| `generator/check_setup.py` | Checks that `me/` is complete and has no example values left. |
+| `install.py` | Cross-platform setup: `.venv`, packages, a test PDF; `--global`, `--dry-run`, `--uninstall`. Standard library only. |
+| `generator/check_setup.py` | Checks the install, and that `me/` is complete and has no example values left. |
+| `generator/init_profile.py` | Creates `me/settings.json` from `examples/presets.json` (filters per field and region). |
+| `generator/read_cv.py` | Extracts the text of the user's current CV. |
 | `jobs/boards/watch.py`, `hn.py` | Company job board APIs (Greenhouse, Ashby, Lever, Workable) and Hacker News. Standard library only. |
 | `jobs/linkedin/*.js` | Pasted into Claude in Chrome's `javascript_tool` to read job and post searches. |
 | `jobs/linkedin/seen.py`, `contacts.py` | The log of postings read and the DM contacts database. |

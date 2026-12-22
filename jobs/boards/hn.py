@@ -3,9 +3,11 @@
 
 Takes the latest thread (posted by the whoishiring account on the first
 weekday of the month), keeps the comments that match `filters.role_regex` of
-your settings and accept remote work outside the US or Europe, and prints
-company, emails and links. What is already in me/seen.jsonl (id hn-<comment>)
-is not repeated.
+your settings and accept remote work from your region, and prints company,
+emails and links. The region comes from `filters.open_location_regex` (open to
+you) and `filters.closed_regions` ("remote, US only" is closed to someone
+outside the US). What is already in me/seen.jsonl (id hn-<comment>) is not
+repeated.
 
     python jobs/boards/hn.py              # this month's thread
     python jobs/boards/hn.py --all        # include the ones already seen
@@ -28,13 +30,29 @@ import paths  # noqa: E402
 
 API = "https://hn.algolia.com/api/v1"
 
-ROLE = re.compile(paths.load_settings()["filters"]["role_regex"], re.I)
+# Used when settings.json has no filters.closed_regions.
+CLOSED_REGIONS = ["us", "usa", "u.s.", "united states", "canada", "north america",
+                  "eu", "europe", "uk"]
+
+
+def region_filters(filters):
+    """(open to you, restricted to a region you are not in, names one of those regions)."""
+    closed = filters.get("closed_regions", CLOSED_REGIONS)
+    # Lookarounds instead of \b, which fails next to the final dot of "U.S.".
+    regions = r"(?<!\w)(" + "|".join(map(re.escape, closed)) + r")(?!\w)" if closed else r"(?!)"
+    return (
+        re.compile(filters["open_location_regex"] + r"|anywhere|worldwide|any time ?zone|"
+                   r"fully remote", re.I),
+        re.compile(rf"remote(ly)?[^.\n]{{0,25}}{regions}[ -]?only|{regions}[ -]based only|"
+                   rf"must (be|reside|live)( based)? in (the )?{regions}", re.I),
+        re.compile(regions, re.I),
+    )
+
+
+FILTERS = paths.load_settings()["filters"]
+ROLE = re.compile(FILTERS["role_regex"], re.I)
 REMOTE = re.compile(r"remote", re.I)
-OPEN = re.compile(r"latam|latin america|south america|americas|anywhere|"
-                  r"worldwide|global|any timezone|any time zone|fully remote", re.I)
-ONLY = re.compile(r"(remote|remotely)[^.\n]{0,25}\b(us|usa|u\.s\.|united states|canada|"
-                  r"north america|eu|europe|uk)\b[ -]?only|us[- ]based only|must (be|reside) in "
-                  r"the (us|united states)", re.I)
+OPEN, ONLY, ELSEWHERE = region_filters(FILTERS)
 
 
 def fetch(url):
@@ -78,7 +96,7 @@ def main():
         cid = f"hn-{c['id']}"
         if not t or not ROLE.search(t) or not REMOTE.search(t) or ONLY.search(t):
             continue
-        if not OPEN.search(t) and re.search(r"\b(us|usa|europe|eu|uk)\b", t.split("\n")[0], re.I):
+        if not OPEN.search(t) and ELSEWHERE.search(t.split("\n")[0]):
             continue
         if not args.all and cid in seen:
             continue

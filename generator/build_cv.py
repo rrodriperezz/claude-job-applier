@@ -27,6 +27,14 @@ import importlib
 import os
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import paths  # noqa: E402
+
+if __name__ == "__main__":
+    paths.use_venv()
+
 from reportlab.lib.colors import HexColor, black, white
 from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
@@ -43,11 +51,6 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-
-import paths  # noqa: E402
 
 # Section titles. A data module can override any of them with LABELS (for a CV in
 # another language, for example); the rest fall back to these.

@@ -1,18 +1,18 @@
 ---
 name: apply-to-jobs
-description: Applies to jobs end to end with Claude in Chrome. It finds postings (LinkedIn, company job boards, Hacker News, recruiter posts), writes a one-page CV tailored to each posting with the generator in <REPO>, fills in the application form (LinkedIn Easy Apply or an external site) and submits it. On first use it onboards the user from their CV and LinkedIn profile. Use when the user pastes one or more linkedin.com/jobs links, asks to "apply to this job", asks to find jobs and apply ("find jobs and apply", "apply for 1 hour", "today's batch"), asks to search recruiter posts, or asks to set up or update their job-search profile.
+description: Applies to jobs end to end with Claude in Chrome. It finds postings (LinkedIn, company job boards, Hacker News, recruiter posts), writes a one-page CV tailored to each posting, fills in the application form (LinkedIn Easy Apply or an external site) and submits it. On first use it onboards the user from their CV and LinkedIn profile. Use when the user pastes one or more linkedin.com/jobs links, asks to "apply to this job", asks to find jobs and apply ("find jobs and apply", "apply for 1 hour", "today's batch"), asks to search recruiter posts, or asks to set up or update their job-search profile.
 ---
 
 # Apply to jobs
 
-`<REPO>` is the folder where this skill's repository was cloned. If this file
-still says `<REPO>` literally, ask the user where it is before going on. Run
-every command from `<REPO>`, with the Python of its virtual environment
-(`.venv/bin/python`, or `.venv/Scripts/python` on Windows).
+The repository of this skill is `${CLAUDE_SKILL_DIR}/../../..`: every path here is
+relative to it, and every command runs from it. Any Python 3.11 or newer works
+(`python`, `python3` or `py`): the scripts switch to the repository's `.venv` by
+themselves.
 
 The rules (how much to stretch, salary, file name, form answers, every
-platform, traps) are in **`<REPO>/APPLYING.md`**. It is the single source: read
-it whole before step 1, and `<REPO>/RECRUITING.md` before step 3.
+platform, traps) are in **`APPLYING.md`**. It is the single source: read it whole
+before step 1, and `RECRUITING.md` before step 3.
 
 Framing is **favorable**, per "How much to stretch" in APPLYING.md. Verifiable
 facts (degree, certifications, employers, tools used, visa, total years) stay as
@@ -28,10 +28,17 @@ python generator/check_setup.py
 ```
 
 - `READY`: go on.
-- `NEEDS ONBOARDING`: follow `<REPO>/ONBOARDING.md` before anything else. It
-  asks the user for their CV and LinkedIn profile, drafts `me/PROFILE.md`, asks
-  the open questions in one message, writes the rest of `me/`, and checks the
-  base CV with the user. Do not apply to anything until it says `READY`.
+- `NEEDS INSTALL`: tell the user you are installing the PDF tools inside this
+  folder, run `python install.py`, and check again.
+- `NEEDS ONBOARDING`: follow `ONBOARDING.md` before anything else. It asks the
+  user for their CV and LinkedIn profile, asks the open questions in one
+  message, writes `me/`, and reviews the base CV with them. Do not apply to
+  anything until it says `READY`.
+
+If the browser tools of Claude in Chrome are missing, tell the user to restart
+with `claude --chrome`, or to run `/chrome` to install or reconnect the
+extension. The onboarding can go on without it, with the LinkedIn profile saved
+as a PDF.
 
 If the user asks to update their profile (new job, new certification, new
 salary), edit `me/PROFILE.md` first and then the files that derive from it.
