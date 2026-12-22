@@ -47,7 +47,9 @@ jobs:
         include:
           - { os: windows-latest, python: "3.11" }
           - { os: windows-latest, python: "3.14" }
-          - { os: macos-latest, python: "3.14" }
+          # Intel, here and below: with no Apple silicon runner free, GitHub cancels the
+          # job after 15 minutes and the whole run fails.
+          - { os: macos-15-intel, python: "3.14" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,12 +95,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        uv: [true, false]
         include:
-          - python: python3
-          - os: windows-latest
-            python: python
+          - { os: ubuntu-latest, uv: true, python: python3 }
+          - { os: ubuntu-latest, uv: false, python: python3 }
+          - { os: windows-latest, uv: true, python: python }
+          - { os: windows-latest, uv: false, python: python }
+          - { os: macos-15-intel, uv: true, python: python3 }
+          - { os: macos-15-intel, uv: false, python: python3 }
     env:
       PYTHON: ${{ matrix.python }}
     steps:
