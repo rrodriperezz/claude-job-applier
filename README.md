@@ -33,6 +33,24 @@ DevOps engineer in Uruguay.
 
 ![Example CV generated for an SRE posting](docs/example-cv.png)
 
+## Who it is for
+
+Out of the box it is tuned for **DevOps, SRE and Cloud roles open to Latin
+America**: that is the search it was built for. The flow itself does not depend
+on the role, so it works for **any tech job**: backend, frontend and mobile
+developers, data, QA, security, support, product. The onboarding asks for your
+field and region and writes these pieces for you:
+
+| What is tuned for DevOps in LATAM | Where yours goes |
+|---|---|
+| Your skills, achievements and what you have never used | `me/PROFILE.md`, `me/inventory.py` |
+| Which job titles count as yours, and which do not | `filters` in `me/settings.json`, `OWN_ROLES` and `OTHER_ROLES` in `me/inventory.py` |
+| Where you can work from | `filters.open_location_regex` and `targets` in `me/settings.json` |
+| The LinkedIn job and post searches | `linkedin` in `me/settings.json` |
+| The company boards to watch (tech companies, all roles) | [`jobs/boards/companies.json`](jobs/boards/companies.json): add the ones of your field |
+| The agencies list (they hire in Latin America) | [`jobs/boards/agencies.json`](jobs/boards/agencies.json) |
+| Market demand by technology | [`MARKET.md`](MARKET.md): only DevOps, SRE and Cloud were measured |
+
 ## What it does not do
 
 - **It does not invent.** What a posting asks for and you lack stays out and is
@@ -94,7 +112,10 @@ In Claude Code, inside the repo:
 
 - Paste one or more `linkedin.com/jobs` links: it applies to those.
 - **"find jobs and apply"**: goes through every source and applies to what fits.
-- **"find jobs and apply for 1 hour"**: the same, nonstop, until the hour is up.
+- **`/goal find jobs and apply for 1 hour`**: the same, nonstop, until the hour is
+  up. [`/goal`](https://code.claude.com/docs/en/goal) keeps Claude working across
+  turns until the condition is met; without it the request also works, but Claude
+  may stop earlier.
 - **"update my profile"**: a new job, certification or salary.
 
 LinkedIn restricts accounts that apply a lot automatically: the skill stops at
@@ -115,10 +136,6 @@ do not count toward that cap.
 | `jobs/linkedin/` | Scripts pasted into Chrome to read job and post searches, the log of postings seen and the DM contacts database. |
 | `examples/` | The made-up candidate: profile, settings, inventory, base CV, one CV per posting and a posting. |
 | `me/` | Yours, created by the onboarding. Git-ignored. |
-
-The company list and the search filters lean toward DevOps, SRE and Cloud roles
-open to Latin America; the onboarding adapts the filters to your role and
-region.
 
 ## License
 

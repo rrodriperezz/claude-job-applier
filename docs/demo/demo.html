@@ -233,7 +233,9 @@ function cursor(t) {
   return [x0 + (x1 - x0) * k + bow, y0 + (y1 - y0) * k - bow];
 }
 
-const PROMPT = 'find jobs and apply for 1 hour';
+const PROMPT = '/goal find jobs and apply for 1 hour';
+// Extra seconds on the prompt before the scenes start, so it can be read.
+const INTRO = 1.1;
 const LOG = [
   [1.7, 'Found 12 new postings'],
   [2.4, 'Reading Site Reliability Engineer at Acme Cloud'],
@@ -253,8 +255,9 @@ const LOG = [
 const show = (el, k) => { el.style.opacity = k; el.style.visibility = k > 0 ? 'visible' : 'hidden'; };
 const press = (el, t, clickAt) => { el.style.scale = 1 - .04 * clamp(1 - Math.abs(t - clickAt - .06) / .12); };
 
-window.DURATION = END;
-window.seek = (t) => {
+window.DURATION = INTRO + END;
+window.seek = (now) => {
+  const t = Math.max(0, now - INTRO);
   const inCal = clamp((t - CAL_START) / .25);
   show($('.jobs'), 1 - inCal);
   show($('.cal'), inCal);
@@ -325,8 +328,9 @@ window.seek = (t) => {
   // Status line
   let line = null;
   for (const [s, text] of LOG) if (t >= s) line = text;
-  const caret = t < 1.7 && Math.floor(t * 2.5) % 2 === 0 ? '▏' : '';
-  $('.strip').innerHTML = line ? `<span>●</span> ${line}` : `<span>&gt;</span> ${typed(PROMPT, t, .3, 28)}${caret}`;
+  const caret = Math.floor(now * 2.5) % 2 === 0 ? '▏' : '';
+  const prompt = typed(PROMPT, now, .3, 26).replace('/goal', '<span>/goal</span>');
+  $('.strip').innerHTML = line ? `<span>●</span> ${line}` : `<span>&gt;</span> ${prompt}${caret}`;
 
   // Cursor
   const [x, y] = cursor(t);
@@ -339,10 +343,10 @@ window.seek = (t) => {
 };
 
 if (!location.hash.includes('render')) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) seek(END);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) seek(DURATION);
   else {
     const start = performance.now();
-    (function frame(now) { seek(Math.max(0, now - start) / 1000 % END); requestAnimationFrame(frame); })(start);
+    (function frame(now) { seek(Math.max(0, now - start) / 1000 % DURATION); requestAnimationFrame(frame); })(start);
   }
 }
 </script>
