@@ -63,6 +63,7 @@ python generator/check_setup.py                       # READY, or what is still 
 python generator/init_profile.py --list               # field and region presets for a new me/
 python generator/read_cv.py path/to/cv.pdf            # text of a CV (PDF, DOCX, TXT)
 python generator/build_cv.py cv_base --ats            # one data module, one column (the one to send)
+python generator/build_cv.py cv_base --ats --png      # also an image of the page, to look at it
 python generator/build_cv.py cv_base --pro            # sober one-column variant
 python generator/build_cv.py --all --ats              # every cv_*.py of the active profile
 python generator/analyze.py examples/postings/acme_sre.txt               # report + CV module + PDF

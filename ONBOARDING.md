@@ -43,6 +43,10 @@ One message, then wait:
 >
 > I save it only in this folder of your computer, outside the repository.
 
+Send only those three: the rest of the questions wait for step 4, because the
+sources answer most of them. Do not look for a CV on the user's computer: use
+only what they send.
+
 With no CV, LinkedIn is enough to start, and the other way around. With neither,
 interview them job by job (title, company, dates, what they did, with numbers).
 
@@ -68,8 +72,10 @@ python generator/init_profile.py --field backend --region latam --place Colombia
 ```
 
 This writes `me/settings.json` with the job title and region filters filled in
-and the personal fields blank. If no field fits, take the closest one and
-rewrite `role_regex`, `exclude_role_regex` and the role lists for theirs.
+and the personal fields blank. The region is the one they live in (every region
+also accepts worldwide jobs); `worldwide` is for the places not listed. If no
+field fits, take the closest one and rewrite `role_regex`, `exclude_role_regex`
+and the role lists for theirs.
 
 Then draft `me/PROFILE.md` following `examples/PROFILE.md`: contact, languages,
 every job with its bullets, a technology table with levels, what the user does
@@ -127,11 +133,11 @@ results are of their role, and copy the final URL back. Keep `f_TPR=r86400`
 ## 6. Review the base CV
 
 ```bash
-python generator/build_cv.py cv_base --ats
+python generator/build_cv.py cv_base --ats --png
 ```
 
-It has to say `(1 page)`. Render it to PNG (`pypdfium2`), look at it yourself,
-then show the user the PDF path and ask what to correct. Fix `me/PROFILE.md`
+It has to say `(1 page)`. Look at the image yourself, then show the user the PDF
+path and ask what to correct. Fix `me/PROFILE.md`
 first and then the files that derive from it.
 
 ## 7. Finish

@@ -80,7 +80,7 @@ with `python generator/build_cv.py cv_<company>_<role> --ats` and copy the PDF
 from `out/`, renamed to `cv_upload_filename`, into `<scratchpad>/send/<company>/`.
 
 Done when every PDF says `(1 page)` and one of the batch was looked at as an
-image.
+image (`--png`).
 
 ### 4. Fill in each application
 
