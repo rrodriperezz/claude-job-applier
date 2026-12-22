@@ -1,5 +1,15 @@
 .venv/
 __pycache__/
+node_modules/
+# Test and lint output
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+coverage.xml
+# Local Claude Code state
+.claude/worktrees/
+.claude/settings.local.json
 # Your profile, CVs, logs and contacts: personal, never versioned
 me/
 out/

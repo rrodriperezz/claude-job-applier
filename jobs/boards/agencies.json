@@ -52,7 +52,7 @@
   {
     "name": "BetterWay Devs",
     "careers_page": "https://jobs.betterway.dev/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://jobs.betterway.dev/job/always-open-software-engineers-talent-pool-24",
@@ -71,8 +71,8 @@
   },
   {
     "name": "Ainamycs",
-    "careers_page": "desconocido",
-    "ats": "desconocido",
+    "careers_page": null,
+    "ats": null,
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -102,7 +102,7 @@
   {
     "name": "Nubity",
     "careers_page": "https://nubity.com/careers/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://nubity.com/careers-page/job-application-form/",
@@ -142,7 +142,7 @@
   {
     "name": "BairesDev",
     "careers_page": "https://www.bairesdev.com/join-us/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://applicants.bairesdev.com/",
@@ -152,7 +152,7 @@
   {
     "name": "Svitla Systems",
     "careers_page": "https://svitla.com/career/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -182,7 +182,7 @@
   {
     "name": "Howdy",
     "careers_page": "https://www.howdylatam.com/careers",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -192,7 +192,7 @@
   {
     "name": "Lumenalta",
     "careers_page": "https://lumenalta.com/remote-jobs",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -232,7 +232,7 @@
   {
     "name": "Strider",
     "careers_page": "https://www.onstrider.com/jobs",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://app.onstrider.com/join",
@@ -242,7 +242,7 @@
   {
     "name": "Tecla",
     "careers_page": "https://app.tecla.io/jobs",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://app.tecla.io/t/signup",
@@ -252,7 +252,7 @@
   {
     "name": "Revelo",
     "careers_page": "https://www.revelo.com/work",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://app.careers.revelo.com/",
@@ -272,7 +272,7 @@
   {
     "name": "AltexSoft",
     "careers_page": "https://www.altexsoft.com/careers/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://www.altexsoft.com/careers/#contact-us",
@@ -302,7 +302,7 @@
   {
     "name": "Globant",
     "careers_page": "https://career.globant.com/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -312,7 +312,7 @@
   {
     "name": "AgileEngine",
     "careers_page": "https://join.agileengine.com/open-positions/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -342,7 +342,7 @@
   {
     "name": "Avenue Code (hoy AI/R)",
     "careers_page": "https://aircompany.ai/en/about/open-opportunities.html",
-    "ats": "desconocido",
+    "ats": null,
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://www.linkedin.com/company/airevolutioncompany/jobs/",
@@ -352,7 +352,7 @@
   {
     "name": "Unosquare",
     "careers_page": "https://people.unosquare.com/jobs",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -382,7 +382,7 @@
   {
     "name": "Near",
     "careers_page": "https://jobs.hirewithnear.com/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -402,7 +402,7 @@
   {
     "name": "Vintti",
     "careers_page": "https://careers.vintti.com/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://careers.vintti.com/",
@@ -412,7 +412,7 @@
   {
     "name": "Teracloud",
     "careers_page": "https://www.teracloud.io/join-us",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://www.teracloud.io/join-us#contact",
@@ -422,7 +422,7 @@
   {
     "name": "DinoCloud",
     "careers_page": "https://dinocloud.com/careers/",
-    "ats": "desconocido",
+    "ats": null,
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -462,7 +462,7 @@
   {
     "name": "Ensolvers",
     "careers_page": "https://www.ensolvers.com/become-a-solver",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -472,7 +472,7 @@
   {
     "name": "Hexacta (hoy GlobalLogic LATAM)",
     "careers_page": "https://www.globallogic.com/latam/career-search-page/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -482,7 +482,7 @@
   {
     "name": "Distillery",
     "careers_page": "https://distillery.com/open-positions/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": null,
@@ -562,7 +562,7 @@
   {
     "name": "BEON.tech",
     "careers_page": "https://beon.tech/remote-jobs/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://platform.beon.tech/engineers",
@@ -572,7 +572,7 @@
   {
     "name": "ClickIT",
     "careers_page": "https://www.clickittech.com/careers/",
-    "ats": "propio",
+    "ats": "own-site",
     "slug": null,
     "slug_verified": false,
     "talent_pool_url": "https://www.clickittech.com/careers-form/",

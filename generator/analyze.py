@@ -22,6 +22,7 @@ same name: use --slug to pick another one.
 
 import argparse
 import glob
+import html
 import os
 import re
 import sys
@@ -86,7 +87,7 @@ def analyze(posting):
 
     # Years asked: patterns like "5 years", "8-10 years", "3+ years".
     asked = 0
-    for m in re.finditer(r"(\d{1,2})\s*(?:-|\+|\s+to\s+)?\s*(\d{1,2})?\s*"
+    for m in re.finditer(r"(\d{1,2})\s*(?:[-–—+]|\s+to\s+)?\s*(\d{1,2})?\s*"
                          r"(?:years|anos)", t):
         asked = max(asked, int(m.group(1)))
 
@@ -228,6 +229,8 @@ def write_module(slug, headline, a, max_skills=9):
 
 # ---------------------------------------------------------------- CLI
 def main():
+    # As in build_cv.py: a console that cannot print a name must not stop the run.
+    sys.stdout.reconfigure(errors="replace")
     p = argparse.ArgumentParser(description="Analyze job postings and draft CVs.")
     p.add_argument("posting", nargs="?", help=".txt file with the posting text")
     p.add_argument("--batch", help="folder with several .txt: prints a ranking")
@@ -242,7 +245,7 @@ def main():
     if args.batch:
         rows = []
         for path in sorted(glob.glob(os.path.join(args.batch, "*.txt"))):
-            with open(path, encoding="utf-8") as fh:
+            with open(path, encoding="utf-8-sig") as fh:
                 a = analyze(fh.read())
             rows.append((a["score"], os.path.basename(path), a))
         rows.sort(reverse=True)
@@ -251,7 +254,7 @@ def main():
             flag = "  BLOCKED" if a["blockers"] else ""
             print(f"{score:>4}/10  {name:<40}{flag}")
         print("\nDetail of the ones not blocked:")
-        for score, name, a in rows:
+        for _, name, a in rows:
             if not a["blockers"]:
                 report(name, a)
         return
@@ -259,19 +262,27 @@ def main():
     if not args.posting:
         p.error("pass a posting file or use --batch")
 
-    with open(args.posting, encoding="utf-8") as fh:
+    # utf-8-sig: Notepad and PowerShell start the file with an invisible mark.
+    with open(args.posting, encoding="utf-8-sig") as fh:
         text = fh.read()
+    if not text.strip():
+        p.error(f"the posting is empty: {args.posting}")
     a = analyze(text)
     slug = args.slug or os.path.splitext(os.path.basename(args.posting))[0]
+    # It becomes a module name, which cannot hold dots or spaces.
+    slug = re.sub(r"\W+", "_", slug).strip("_")
     report(slug, a)
     if args.report_only:
         return
 
     headline = args.headline or text.strip().splitlines()[0].strip()
+    # The CV text goes through a markup parser: "R&D" has to be "R&amp;D".
+    headline = html.escape(html.unescape(headline), quote=False)
     path = write_module(slug, headline, a)
     print(f"\nCV module written: {path}")
 
     import importlib
+
     import build_cv
     paths.enable_data_imports()
     out, pages = build_cv.build_ats(importlib.import_module(f"cv_{slug}"))

@@ -8,11 +8,14 @@ import sys
 from datetime import date
 from pathlib import Path
 
+STATES = ("sent", "pending", "discarded")
 LOG = Path(__file__).resolve().parents[2] / "me" / "seen.jsonl"
 
 if len(sys.argv) < 5:
     sys.exit(__doc__)
 id_, state, module, note = sys.argv[1:5]
+if state not in STATES:
+    sys.exit(f"invalid state {state}; use one of {STATES}")
 LOG.parent.mkdir(exist_ok=True)
 LOG.touch()
 if any(json.loads(l)["id"] == id_ for l in LOG.open(encoding="utf-8") if l.strip()):

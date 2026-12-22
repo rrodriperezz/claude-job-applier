@@ -684,6 +684,9 @@ def _requested_modules(argv):
 
 
 def main(argv):
+    # File names carry the name of the candidate: a Windows console in cp1252 would
+    # crash on the letters it lacks.
+    sys.stdout.reconfigure(errors="replace")
     ats = "--ats" in argv
     pro = "--pro" in argv
     argv = [a for a in argv if a not in ("--ats", "--pro")]

@@ -1,0 +1,48 @@
+# Tool configuration only: this repo is a set of scripts, not an installable package.
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["generator"]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+xfail_strict = true
+filterwarnings = [
+    "error",
+    # The scripts are short-lived and let the interpreter close their log files.
+    "ignore::ResourceWarning",
+]
+
+[tool.coverage.run]
+branch = true
+# Patterns instead of `source`: they also match the throwaway copy that `repo` runs.
+include = ["*/generator/*.py", "*/jobs/*/*.py"]
+relative_files = true
+parallel = true
+# Many tests run the scripts as a user would, in their own process.
+patch = ["subprocess"]
+
+[tool.coverage.paths]
+# Count that copy as the original.
+generator = ["generator", "*/repo/generator"]
+jobs = ["jobs", "*/repo/jobs"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 95
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PT"]
+ignore = [
+    "E741", # `l` for a line of a log
+    "UP009", # explicit encoding headers
+    "UP017", # timezone.utc
+]
+
+[tool.ruff.lint.per-file-ignores]
+# CV data modules import names only to re-export them, and hold long prose in strings.
+"examples/*.py" = ["E501", "F401", "I001"]

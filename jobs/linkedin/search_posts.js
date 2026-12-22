@@ -42,9 +42,9 @@ function readPosts() {
       .filter((h) => /^https?:/.test(h) && !/linkedin\.com\/(search|in|company|feed|groups)\//.test(h));
     window.__posts[ref.id] = {
       id: ref.id, url: ref.url, author, profile, text,
-      emails: [...new Set(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])],
+      emails: [...new Set(text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || [])],
       links: [...new Set(links)],
-      dm: /\b(DM|inbox|message me|send me a message|escr[ií]beme|m[aá]ndame (un )?mensaje|por privado|al privado|interesad[oa]s? comenten|comment below|drop a comment|comenta)\b/i.test(text),
+      dm: /\b(DM|inbox|message me|send me a message|escr[ií]b[ei]me|m[aá]ndame (un )?mensaje|por privado|al privado|interesad[oa]s? comenten|comment below|drop a comment|comenta)\b/i.test(text),
     };
   });
 }

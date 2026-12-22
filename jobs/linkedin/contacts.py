@@ -21,6 +21,7 @@ from pathlib import Path
 
 DB = Path(__file__).resolve().parents[2] / "me" / "contacts.db"
 STATES = ("pending", "written", "replied", "discarded")
+REQUIRED = ("id", "author", "post_url", "channel")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS contact (
@@ -55,6 +56,11 @@ def add(path):
     rows = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(rows, dict):
         rows = [rows]
+    # INSERT OR IGNORE would drop an incomplete row and count it as a duplicate.
+    for r in rows:
+        missing = [f for f in REQUIRED if not r.get(f)]
+        if missing:
+            sys.exit(f"nothing added: {r.get('id') or r} has no {', '.join(missing)}")
     con = connect()
     new = 0
     for r in rows:
@@ -95,10 +101,14 @@ def mark(id_, state):
     con = connect()
     n = con.execute("UPDATE contact SET state = ? WHERE id = ?", (state, id_)).rowcount
     con.commit()
-    print("ok" if n else f"no such id: {id_}")
+    if not n:
+        sys.exit(f"no such id: {id_}")
+    print("ok")
 
 
 if __name__ == "__main__":
+    # Posts are full of emoji, and a Windows console in cp1252 would crash on them.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     args = sys.argv[1:]
     if args[:1] == ["add"] and len(args) == 2:
         add(args[1])
