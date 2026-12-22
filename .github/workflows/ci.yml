@@ -139,3 +139,17 @@ jobs:
           "$PYTHON" install.py --uninstall
           test ! -e .venv
           test ! -e "$HOME/.claude/skills/apply-to-jobs"
+
+  # The only check that the rules of main require, so the matrix can change freely.
+  passed:
+    name: CI passed
+    if: always()
+    needs: [lint, test, chrome-scripts, install]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do test "$result" = success; done
