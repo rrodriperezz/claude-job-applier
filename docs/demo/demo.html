@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>claude-job-applier demo</title>
+<!--
+  The README animation. Everything on screen is made up (Alex Example and
+  placeholder companies). Open it in a browser to watch it, or run render.mjs
+  to export docs/demo.gif: the renderer calls window.seek(seconds) per frame.
+-->
+<style>
+  :root {
+    /* Same palette as the CV renderer (generator/build_cv.py) */
+    --accent: #367c78;
+    --accent-deep: #255a57;
+    --accent-tint: #e1efed;
+    --ink: #273a53;
+    --ink-deep: #17243a;
+    --text: #2e3a4a;
+    --muted: #586677;
+    --rule: #dbe0e6;
+    --field: #8593a3;
+    --warm: #9a4f12;
+    --warm-tint: #fbeadb;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--accent); font: 14px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  .stage { position: relative; width: 840px; height: 528px; overflow: hidden; background: var(--accent); }
+
+  .window { position: absolute; left: 20px; top: 20px; width: 800px; height: 436px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgb(23 36 58 / .2), 0 12px 32px rgb(23 36 58 / .28); }
+  .bar { height: 40px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: #f3f5f7; border-bottom: 1px solid var(--rule); }
+  .address { font-size: 13px; color: var(--muted); }
+  .counter { font-size: 13px; font-weight: 600; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+  .view { position: absolute; inset: 40px 0 0; }
+
+  .list { position: absolute; left: 0; top: 0; bottom: 0; width: 304px; overflow: hidden; border-right: 1px solid var(--rule); }
+  .row { height: 66px; padding: 12px 14px 0 16px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-content: start; }
+  .row.on { background: var(--accent-tint); }
+  .row b { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .row span { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .row i { grid-row: 1; grid-column: 2; font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--accent-deep); }
+  .row.skipped i { color: var(--muted); font-weight: 400; }
+
+  .empty { position: absolute; left: 304px; right: 0; top: 184px; text-align: center; color: var(--muted); }
+  .pane { position: absolute; left: 304px; right: 0; top: 0; bottom: 0; padding: 22px 24px; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .sub { margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .reqs { list-style: none; padding: 0; margin-top: 20px; width: 214px; }
+  .reqs li { display: flex; align-items: center; gap: 8px; height: 30px; font-size: 14px; }
+  .reqs em { font-style: normal; font-size: 12.5px; color: var(--warm); background: var(--warm-tint); border-radius: 4px; padding: 1px 6px; }
+  .mark { width: 16px; height: 16px; flex: none; color: var(--accent); }
+  .cv { position: absolute; right: 24px; top: 22px; width: 214px; height: 303px; border-radius: 3px; background: url(../example-cv.png) top / 100% auto; border: 1px solid transparent; box-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 6px 18px rgb(23 36 58 / .16); }
+  .cvname { position: absolute; right: 24px; width: 214px; top: 336px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .btn { position: absolute; left: 24px; top: 326px; height: 38px; padding: 0 20px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; display: grid; place-items: center; }
+
+  .field { position: absolute; }
+  .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .box { height: 34px; border: 1px solid var(--field); border-radius: 6px; padding: 0 10px; display: flex; align-items: center; font-size: 14px; color: var(--ink); white-space: nowrap; }
+  .box.focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint); }
+  .file { background: var(--accent-tint); border-color: transparent; justify-content: space-between; }
+  .file small { font-size: 12.5px; color: var(--accent-deep); }
+  .radios { display: flex; gap: 20px; height: 34px; align-items: center; color: var(--ink); }
+  .radios span { display: flex; align-items: center; gap: 7px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--field); }
+  .dot.set { border: 5px solid var(--accent); }
+
+  .sent { position: absolute; inset: 0; background: #fff; display: grid; place-content: center; justify-items: center; text-align: center; }
+  .sent .mark { width: 44px; height: 44px; margin-bottom: 12px; }
+
+  .steps { list-style: none; padding: 0; margin-top: 22px; }
+  .steps li { display: flex; align-items: center; gap: 10px; height: 34px; font-size: 15px; }
+  .why { margin-top: 24px; font-size: 15px; }
+
+  .cal { background: #fff; padding: 14px 18px 0 0; }
+  .cal h2 { padding-left: 20px; }
+  .days, .grid { margin-left: 56px; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .days { margin-top: 8px; font-size: 13px; color: var(--muted); height: 26px; }
+  .days div { padding-left: 8px; }
+  .days b { color: var(--ink); font-weight: 600; }
+  .grid { position: relative; height: 336px; border-top: 1px solid var(--rule); }
+  .grid > div { border-left: 1px solid var(--rule); }
+  .hour { position: absolute; left: -56px; right: 0; border-top: 1px solid #edf0f3; }
+  .hour span { position: absolute; left: 0; width: 46px; top: -9px; text-align: right; font-size: 12px; color: var(--muted); background: #fff; font-variant-numeric: tabular-nums; }
+  .ev { position: absolute; width: calc(20% - 7px); height: 36px; border-radius: 5px; padding: 2px 8px; font-size: 12.5px; line-height: 16px; background: var(--accent); color: #fff; white-space: nowrap; overflow: hidden; }
+  .ev b { display: block; font-weight: 600; }
+  .ev.tech { background: var(--ink); }
+  .ev.final { background: var(--warm); }
+
+  .strip { position: absolute; left: 20px; right: 20px; top: 468px; height: 42px; border-radius: 8px; background: var(--ink-deep); color: #e8eef4; font: 14px/42px "Cascadia Mono", Consolas, ui-monospace, monospace; padding: 0 16px; white-space: pre; }
+  .strip span { color: #8fcfc9; }
+
+  .cursor { position: absolute; left: 0; top: 0; width: 24px; height: 24px; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
+  .ring { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent-deep); opacity: 0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="window">
+    <div class="bar"><span class="address"></span><span class="counter"></span></div>
+
+    <div class="view jobs">
+      <div class="list"><div class="rows"></div></div>
+
+      <p class="empty">Select a posting</p>
+
+      <div class="pane posting">
+        <h2>Site Reliability Engineer</h2>
+        <p class="sub">Acme Cloud · Remote, LATAM</p>
+        <ul class="reqs"></ul>
+        <div class="cv"></div>
+        <p class="cvname">One page, for this posting</p>
+        <div class="btn apply">Apply</div>
+      </div>
+
+      <div class="pane form">
+        <h2>Apply to Acme Cloud</h2>
+        <p class="sub">Site Reliability Engineer</p>
+        <div class="field" style="left:24px;top:82px;width:214px"><label>Full name</label><div class="box name"></div></div>
+        <div class="field" style="left:254px;top:82px;width:218px"><label>Email</label><div class="box email"></div></div>
+        <div class="field" style="left:24px;top:150px;width:448px"><label>CV</label><div class="box cvfile"></div></div>
+        <div class="field" style="left:24px;top:218px;width:214px"><label>Years of DevOps experience</label><div class="box years"></div></div>
+        <div class="field" style="left:254px;top:218px;width:218px"><label>Salary expectation</label><div class="box salary"></div></div>
+        <div class="field" style="left:24px;top:286px;width:214px"><label>Have you used Datadog?</label><div class="radios"><span><i class="dot"></i>Yes</span><span class="no"><i class="dot"></i>No</span></div></div>
+        <div class="btn submit" style="left:auto;right:24px;top:326px">Submit application</div>
+        <div class="sent"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><h2>Application sent</h2><p class="sub">Acme Cloud</p></div>
+      </div>
+
+      <div class="pane quick">
+        <h2></h2>
+        <p class="sub"></p>
+        <ul class="steps"></ul>
+        <p class="why"></p>
+      </div>
+    </div>
+
+    <div class="view cal">
+      <h2>Interviews</h2>
+      <div class="days"></div>
+      <div class="grid"><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+  </div>
+
+  <div class="strip"></div>
+  <div class="cursor"><div class="ring"></div><svg viewBox="0 0 24 24" width="24" height="24"><path d="M2 1.5v17.2l4.6-4.3 2.9 6.9 3.2-1.35-2.9-6.75h6.4z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const CHECK = '<svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3.2 3.2L13 4.8"/></svg>';
+const DASH = '<svg class="mark" style="color:var(--warm)" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h8"/></svg>';
+
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const inOut = (x) => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const typed = (text, t, start, cps) => text.slice(0, Math.max(0, Math.floor((t - start) * cps)));
+
+// [title, company and place, time it is opened, reason when skipped]
+const JOBS = [
+  ['Site Reliability Engineer', 'Acme Cloud · Remote, LATAM', 2.4],
+  ['DevOps Engineer', 'Foobar Labs · Remote, worldwide', 12.0],
+  ['Platform Engineer', 'Lorem Systems · On-site, Madrid', 12.9, 'Requires living in Spain.'],
+  ['Cloud Engineer', 'Ipsum Pay · Remote, LATAM', 13.7],
+  ['Infrastructure Engineer', 'Demo Airlines · Remote, Americas', 14.4],
+  ['DevOps Engineer', 'Sample Robotics · Remote, worldwide', 15.0],
+  ['Platform Engineer', 'Widget Works · Remote, LATAM', 16.05],
+  ['Data Engineer', 'Dolor Health · Remote, LATAM', 16.35, 'Another role.'],
+  ['Site Reliability Engineer', 'Quux Games · Remote, worldwide', 16.65],
+  ['Cloud Engineer', 'Example Energy · Remote, LATAM', 16.95],
+  ['DevOps Engineer', 'Placeholder Bank · Remote, LATAM', 17.25],
+  ['SRE', 'Foo Logistics · Remote, Americas', 17.55],
+];
+const FIRST_SENT = 11.0;
+const doneAt = (i) => i === 0 ? FIRST_SENT : JOBS[i][2] + (i < 6 ? .45 : .2);
+
+const REQS = [['Kubernetes', 1], ['Prometheus and Grafana', 1], ['Terraform on AWS', 1], ['Python or Bash', 1], ['CI/CD pipelines', 1], ['Datadog', 0]];
+const CAL_START = 18.4;
+const END = 23.4;
+
+// [day 0-4, hour, company, kind]
+const EVENTS = [
+  [0, 10, 'Acme Cloud', 'Technical', 'tech'], [0, 14, 'Mock Media', 'Recruiter call'],
+  [1, 9, 'Ipsum Pay', 'Recruiter call'], [1, 11, 'Stub Studio', 'Technical', 'tech'], [1, 15, 'Null Networks', 'Recruiter call'],
+  [2, 10, 'Baz Bank', 'Recruiter call'], [2, 13, 'Dummy Motors', 'Final', 'final'], [2, 16, 'Foobar Labs', 'Recruiter call'],
+  [3, 9, 'Mock Media', 'Technical', 'tech'], [3, 11, 'Ipsum Pay', 'Technical', 'tech'], [3, 14, 'Tmp Travel', 'Recruiter call'],
+  [4, 10, 'Null Networks', 'Technical', 'tech'], [4, 12, 'Acme Cloud', 'Final', 'final'], [4, 15, 'Baz Bank', 'Technical', 'tech'],
+];
+
+$('.rows').innerHTML = JOBS.map(([a, b]) => `<div class="row"><b>${a}</b><i></i><span>${b}</span></div>`).join('');
+$('.reqs').innerHTML = REQS.map(([r, ok]) => `<li>${ok ? CHECK : DASH}${r}${ok ? '' : ' <em>gap, left out</em>'}</li>`).join('');
+$('.days').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d, i) => `<div>${d} <b>${i + 9}</b></div>`).join('');
+const HOUR = 39;
+$('.grid').insertAdjacentHTML('beforeend',
+  [...Array(8)].map((_, i) => `<div class="hour" style="top:${i * HOUR}px"><span>${i + 9}:00</span></div>`).join('') +
+  EVENTS.map(([d, h, c, k, cls]) => `<div class="ev ${cls || ''}" style="left:calc(${d * 20}% + 4px);top:${(h - 9) * HOUR + 1}px"><b>${c}</b>${k}</div>`).join(''));
+
+const rows = [...document.querySelectorAll('.row')];
+const reqs = [...document.querySelectorAll('.reqs li')];
+const events = [...document.querySelectorAll('.ev')];
+const stage = $('.stage').getBoundingClientRect();
+const at = (el, fx = .5, fy = .5) => {
+  const r = el.getBoundingClientRect();
+  return [r.left - stage.left + r.width * fx, r.top - stage.top + r.height * fy];
+};
+
+// Cursor stops: [arrival time, point, clicks on arrival]. It leaves for the next
+// stop so that the trip takes `travel` seconds.
+const PATH = [
+  [0, [600, 420]],
+  [2.4, at(rows[0], .55, .55), 1],
+  [6.6, at($('.apply')), 1, .7],
+  [7.3, at($('.name'), .72), 1, .45],
+  [7.95, at($('.email'), .93), 1, .35],
+  [9.1, at($('.years'), .5), 1, .5],
+  [9.45, at($('.salary'), .85), 1, .3],
+  [10.2, at($('.no'), .2), 1, .45],
+  [10.85, at($('.submit')), 1, .5],
+  ...[1, 2, 3, 4, 5].map((i) => [JOBS[i][2], at(rows[i], .5, .55), 1, i === 1 ? .6 : .35]),
+  // Rows 6 to 11 are clicked once the list has scrolled by six rows.
+  ...[6, 7, 8, 9, 10, 11].map((i) => [JOBS[i][2], at(rows[i - 6], .5, .55), 1, i === 6 ? .5 : .22]),
+];
+
+function cursor(t) {
+  let i = PATH.findIndex((p) => p[0] > t);
+  if (i < 0) i = PATH.length;
+  const from = PATH[i - 1], to = PATH[i] || from;
+  const travel = to[3] || .8;
+  const k = to === from ? 1 : inOut((t - (to[0] - travel)) / travel);
+  const [x0, y0] = from[1], [x1, y1] = to[1];
+  // A slight bow, so it moves like a hand and not like a ruler.
+  const bow = Math.sin(Math.PI * k) * Math.min(18, Math.hypot(x1 - x0, y1 - y0) * .08);
+  return [x0 + (x1 - x0) * k + bow, y0 + (y1 - y0) * k - bow];
+}
+
+const PROMPT = 'find jobs and apply for 1 hour';
+const LOG = [
+  [1.7, 'Found 12 new postings'],
+  [2.4, 'Reading Site Reliability Engineer at Acme Cloud'],
+  [4.3, 'Writing a one-page CV for this posting'],
+  [5.9, 'CV ready. Datadog stays out: never used'],
+  [6.7, 'Filling in the form from your profile'],
+  [10.0, 'Datadog: never used, so the answer is No'],
+  [11.0, 'Sent and logged'],
+  [12.0, 'Next posting: new CV, new form'],
+  [12.95, 'Skipped: requires living in Spain'],
+  [13.7, 'One CV and one form per posting'],
+  [17.8, 'Done: 10 sent, 2 skipped'],
+  [18.4, '100+ applications later'],
+  [20.6, 'The interviews are up to you'],
+];
+
+const show = (el, k) => { el.style.opacity = k; el.style.visibility = k > 0 ? 'visible' : 'hidden'; };
+const press = (el, t, clickAt) => { el.style.scale = 1 - .04 * clamp(1 - Math.abs(t - clickAt - .06) / .12); };
+
+window.DURATION = END;
+window.seek = (t) => {
+  const inCal = clamp((t - CAL_START) / .25);
+  show($('.jobs'), 1 - inCal);
+  show($('.cal'), inCal);
+  $('.address').textContent = inCal > .5 ? 'calendar.example' : 'jobs.example';
+
+  // List
+  let current = -1, sent = 0;
+  JOBS.forEach(([, , open, skip], i) => {
+    const done = t >= doneAt(i);
+    if (t >= open) current = i;
+    if (done && !skip) sent++;
+    rows[i].classList.toggle('skipped', !!skip);
+    rows[i].lastElementChild.previousElementSibling.textContent = done ? (skip ? 'Skipped' : 'Sent') : '';
+  });
+  rows.forEach((r, i) => r.classList.toggle('on', i === current));
+  $('.counter').textContent = inCal > .5 ? '' : `${sent} sent`;
+  const scroll = 6 * 66 * inOut((t - 15.45) / .45);
+  $('.rows').style.transform = `translateY(${-scroll}px)`;
+
+  // Posting and its CV
+  show($('.empty'), t < 2.4 ? 1 : 0);
+  show($('.posting'), t < 6.7 ? out((t - 2.4) / .2) : 0);
+  reqs.forEach((li, i) => {
+    const k = out((t - 2.9 - i * .2) / .15);
+    li.firstElementChild.style.opacity = k;
+    if (!REQS[i][1]) li.lastElementChild.style.opacity = k;
+  });
+  const cv = clamp((t - 4.3) / 1.5);
+  show($('.cv'), cv > 0 ? 1 : 0);
+  $('.cv').style.clipPath = `inset(-20px -20px calc(${(1 - cv) * 100}% - ${cv * 24}px) -20px)`;
+  show($('.cvname'), out((t - 5.8) / .2));
+  press($('.apply'), t, 6.6);
+
+  // Form
+  show($('.form'), t >= 6.7 && t < 12 ? out((t - 6.7) / .2) : 0);
+  $('.name').textContent = typed('Alex Example', t, 7.35, 26);
+  $('.email').textContent = typed('alex.example@example.com', t, 8.0, 40);
+  $('.cvfile').innerHTML = t >= 8.75 ? 'AlexExample-DevOps-CV.pdf <small>Uploaded</small>' : '';
+  $('.cvfile').classList.toggle('file', t >= 8.75);
+  $('.years').textContent = t >= 9.2 ? '5' : '';
+  $('.salary').textContent = typed('USD 4,000 per month', t, 9.5, 45);
+  [['.name', 7.3, 7.95], ['.email', 7.95, 8.7], ['.years', 9.1, 9.45], ['.salary', 9.45, 10.1]]
+    .forEach(([s, a, b]) => $(s).classList.toggle('focus', t >= a && t < b));
+  $('.no .dot').classList.toggle('set', t >= 10.2);
+  press($('.submit'), t, 10.85);
+  show($('.sent'), out((t - FIRST_SENT) / .2));
+
+  // The rest, faster
+  const q = current > 0 ? JOBS[current] : null;
+  show($('.quick'), q ? 1 : 0);
+  if (q) {
+    const dt = t - q[2], pace = current < 6 ? .15 : .06;
+    $('.quick h2').textContent = q[0];
+    $('.quick .sub').textContent = q[1];
+    $('.steps').innerHTML = q[3] ? '' : ['Posting read', 'CV written', 'Application sent']
+      .map((s, i) => `<li style="opacity:${dt >= pace * (i + 1) ? 1 : 0}">${CHECK}${s}</li>`).join('');
+    $('.why').textContent = q[3] ? `${q[3]} Skipped.` : '';
+  }
+
+  // Calendar
+  events.forEach((e, i) => {
+    const k = out((t - CAL_START - .3 - i * .1) / .3);
+    e.style.opacity = k;
+    e.style.transform = `translateY(${12 * (1 - k)}px)`;
+    e.style.filter = k < 1 ? `blur(${4 * (1 - k)}px)` : 'none';
+  });
+
+  // Status line
+  let line = null;
+  for (const [s, text] of LOG) if (t >= s) line = text;
+  const caret = t < 1.7 && Math.floor(t * 2.5) % 2 === 0 ? '▏' : '';
+  $('.strip').innerHTML = line ? `<span>●</span> ${line}` : `<span>&gt;</span> ${typed(PROMPT, t, .3, 28)}${caret}`;
+
+  // Cursor
+  const [x, y] = cursor(t);
+  $('.cursor').style.transform = `translate(${x}px, ${y}px)`;
+  show($('.cursor'), 1 - out((t - 18) / .3));
+  const click = PATH.filter((p) => p[2] && p[0] <= t).pop();
+  const c = click ? (t - click[0]) / .35 : 1;
+  $('.ring').style.opacity = c < 1 ? 1 - c : 0;
+  $('.ring').style.scale = .4 + .6 * out(c);
+};
+
+if (!location.hash.includes('render')) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) seek(END);
+  else {
+    const start = performance.now();
+    (function frame(now) { seek(Math.max(0, now - start) / 1000 % END); requestAnimationFrame(frame); })(start);
+  }
+}
+</script>
+</body>
+</html>

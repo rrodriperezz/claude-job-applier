@@ -1,7 +1,16 @@
 # claude-job-applier
 
 A [Claude Code](https://claude.com/claude-code) skill that applies to jobs end
-to end:
+to end.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-still.png">
+  <img src="docs/demo.gif" width="840" alt="Animation: the cursor opens a job posting, a one-page CV is written for it, the form is filled in and submitted, more postings follow, and a calendar fills up with interviews.">
+</picture>
+
+<sub>Illustration with a made-up candidate and made-up companies, not a recording or a promise of results. Also as [MP4](docs/demo.mp4).</sub>
+
+What it does:
 
 1. **Sets you up** the first time: asks for your CV and your LinkedIn profile,
    reads both, asks what is missing (levels, numbers, salary, what you are
