@@ -113,7 +113,7 @@ conservative true option and listed in the summary.
 
    `--ats` exits with 0 even when it overflows: read that it says `(1 page)`.
    If it says 2, lower `ATS_SCALE` (0.95, 0.9) or cut skills.
-6. Look at at least one CV per batch rendered to PNG (`pypdfium2`).
+6. Look at at least one CV per batch as an image: add `--png` to that command.
 
 `generator/analyze.py` can draft a module from a posting saved as `.txt`, and
 reports coverage, gaps and hard filters. Its draft always needs a hand review.

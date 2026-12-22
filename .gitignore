@@ -7,9 +7,9 @@ node_modules/
 .coverage*
 htmlcov/
 coverage.xml
-# Local Claude Code state
-.claude/worktrees/
-.claude/settings.local.json
+# Claude Code's local files; the skill in .claude/skills/ is versioned
+.claude/*
+!.claude/skills/
 # Your profile, CVs, logs and contacts: personal, never versioned
 me/
 out/

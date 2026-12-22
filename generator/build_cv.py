@@ -8,6 +8,7 @@ Usage (from the repo root or generator/):
     python generator/build_cv.py cv_base --pro        # sober one-column variant
     python generator/build_cv.py cv_base              # two columns with photo and stars
     python generator/build_cv.py --all --ats          # every cv_*.py of the active profile
+    python generator/build_cv.py cv_base --ats --png  # also an image of each page, to look at it
 
 Data modules are looked up in me/cvs/, me/ and examples/, in that order. PDFs
 are written to out/.
@@ -27,6 +28,14 @@ import importlib
 import os
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import paths  # noqa: E402
+
+if __name__ == "__main__":
+    paths.use_venv()
+
 from reportlab.lib.colors import HexColor, black, white
 from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
@@ -43,11 +52,6 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-
-import paths  # noqa: E402
 
 # Section titles. A data module can override any of them with LABELS (for a CV in
 # another language, for example); the rest fall back to these.
@@ -671,6 +675,22 @@ def _add(frame, flowables, c):
     return pending
 
 
+def write_png(pdf):
+    """Renders each page next to the PDF. Returns the paths."""
+    import pypdfium2
+    doc = pypdfium2.PdfDocument(pdf)
+    base = os.path.splitext(pdf)[0]
+    written = []
+    try:
+        for i, page in enumerate(doc, start=1):
+            path = f"{base}.png" if len(doc) == 1 else f"{base}-{i}.png"
+            page.render(scale=1.5).to_pil().save(path)
+            written.append(path)
+    finally:
+        doc.close()
+    return written
+
+
 def _requested_modules(argv):
     if argv and argv[0] == "--all":
         d = paths.active_dir()
@@ -689,7 +709,8 @@ def main(argv):
     sys.stdout.reconfigure(errors="replace")
     ats = "--ats" in argv
     pro = "--pro" in argv
-    argv = [a for a in argv if a not in ("--ats", "--pro")]
+    png = "--png" in argv
+    argv = [a for a in argv if a not in ("--ats", "--pro", "--png")]
     paths.enable_data_imports()
 
     warned = False
@@ -704,6 +725,8 @@ def main(argv):
         if ats and hasattr(mod, "SKILLS"):
             out, pages = build_ats(mod)
             print(f"PDF written: {out} ({pages} page{'s' if pages > 1 else ''})")
+            if png:
+                print("Image written: " + ", ".join(write_png(out)))
             continue
 
         # A module that only defines SKILL_GROUPS cannot be drawn with the
@@ -711,6 +734,8 @@ def main(argv):
         if pro or not hasattr(mod, "SKILLS"):
             out, pages = build_pro(mod)
             print(f"PDF written: {out} ({pages} page{'s' if pages > 1 else ''})")
+            if png:
+                print("Image written: " + ", ".join(write_png(out)))
             if pages > 1:
                 warned = True
                 print(f"  WARNING: {pages} pages. Cut content in {name}.py.")
@@ -718,6 +743,8 @@ def main(argv):
 
         out, warnings = build(mod)
         print(f"PDF written: {out}")
+        if png:
+            print("Image written: " + ", ".join(write_png(out)))
         if warnings:
             warned = True
             print("  WARNING: the content does not fit on one page:")

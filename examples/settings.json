@@ -44,7 +44,8 @@
   },
   "filters": {
     "role_regex": "devops|\\bsre\\b|site reliab|platform eng|infrastructure|infra eng|cloud eng|cloud infra|cloud architect|devsecops|mlops|reliability",
-    "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|account exec|recruit|analyst|software engineer|frontend|full.?stack|data engineer|intern",
-    "open_location_regex": "latam|latin|south america|americas|uruguay|montevideo|anywhere|worldwide|global|^remote$|remote \\(global\\)"
+    "exclude_role_regex": "manager|director|head of|\\bvp\\b|sales|account exec|recruit|analyst|software engineer|front.?end|full.?stack|data engineer|\\bintern(ship)?\\b",
+    "open_location_regex": "latam|latin|south america|americas|uruguay|montevideo|anywhere|worldwide|global|^remote$|remote \\(global\\)",
+    "closed_regions": ["us", "usa", "u.s.", "united states", "canada", "north america", "eu", "europe", "emea", "uk", "united kingdom", "apac", "india"]
   }
 }
