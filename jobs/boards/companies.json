@@ -375,11 +375,6 @@
     "slug": "crusoe"
   },
   {
-    "name": "Cursor",
-    "ats": "ashby",
-    "slug": "cursor"
-  },
-  {
     "name": "Depot",
     "ats": "ashby",
     "slug": "depot"
@@ -650,11 +645,6 @@
     "slug": "cortex"
   },
   {
-    "name": "Cribl",
-    "ats": "greenhouse",
-    "slug": "cribl"
-  },
-  {
     "name": "Descope",
     "ats": "greenhouse",
     "slug": "descope"
@@ -663,11 +653,6 @@
     "name": "Dialpad",
     "ats": "greenhouse",
     "slug": "dialpad"
-  },
-  {
-    "name": "Drivewealth",
-    "ats": "greenhouse",
-    "slug": "drivewealth"
   },
   {
     "name": "Figma",
@@ -788,11 +773,6 @@
     "name": "Stripe",
     "ats": "greenhouse",
     "slug": "stripe"
-  },
-  {
-    "name": "Thoughtworks",
-    "ats": "greenhouse",
-    "slug": "thoughtworks"
   },
   {
     "name": "Tigera",
@@ -1540,11 +1520,6 @@
     "slug": "influxdata"
   },
   {
-    "name": "prometheus",
-    "ats": "ashby",
-    "slug": "prometheus"
-  },
-  {
     "name": "loki",
     "ats": "ashby",
     "slug": "loki"
@@ -1600,11 +1575,6 @@
     "slug": "praxent"
   },
   {
-    "name": "Ioconnectservices",
-    "ats": "lever",
-    "slug": "ioconnectservices.com"
-  },
-  {
     "name": "Protective",
     "ats": "lever",
     "slug": "protective"
@@ -1628,11 +1598,6 @@
     "name": "Maintainx",
     "ats": "ashby",
     "slug": "maintainx"
-  },
-  {
-    "name": "Puzzle-Consulting-Services",
-    "ats": "ashby",
-    "slug": "puzzle-consulting-services"
   },
   {
     "name": "Latamcent",

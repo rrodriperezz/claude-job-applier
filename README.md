@@ -1,5 +1,7 @@
 # claude-job-applier
 
+[![CI](https://github.com/rrodriperezz/claude-job-applier/actions/workflows/ci.yml/badge.svg)](https://github.com/rrodriperezz/claude-job-applier/actions/workflows/ci.yml)
+
 A [Claude Code](https://claude.com/claude-code) skill that applies to jobs end
 to end.
 
@@ -34,7 +36,7 @@ if something fails, [Troubleshooting](#troubleshooting).
    reads both, asks what is missing (levels, numbers, salary, what you are
    looking for) and builds your profile and base CV.
 2. **Finds postings** on LinkedIn, on the public Greenhouse, Ashby, Lever and
-   Workable boards of 334 companies, in Hacker News' monthly "Who is hiring?"
+   Workable boards of more than 300 companies, in Hacker News' monthly "Who is hiring?"
    thread and in recruiter posts.
 3. **Reads each posting** and skips it if it is another role or requires living
    somewhere you cannot work from.
@@ -178,6 +180,18 @@ do not count toward that cap.
 | `jobs/linkedin/` | Scripts pasted into Chrome to read job and post searches, the log of postings seen and the DM contacts database. |
 | `examples/` | The made-up candidate: profile, settings, inventory, base CV, one CV per posting, a posting, and the filters per field and region. |
 | `me/` | Yours, created by the onboarding. Git-ignored. |
+
+## Tests
+
+```bash
+uv venv && uv pip install -r requirements-dev.txt
+uv run --no-project pytest                               # Python code, data files and docs
+npm ci --prefix tests/js && npm test --prefix tests/js   # the scripts pasted into Chrome (Node 24)
+```
+
+No test reaches the network or touches `me/`. On every push, GitHub Actions runs
+them on Linux, Windows and macOS, and installs the project from scratch on the
+three systems, with and without uv.
 
 ## License
 
