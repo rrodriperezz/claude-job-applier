@@ -44,10 +44,15 @@ def test_no_personal_file_is_versioned(tracked):
 
 
 @pytest.mark.parametrize("path", ["me/PROFILE.md", "me/cvs/cv_x.py", "me/contacts.db", "me/seen.jsonl",
-                                  "out/x.pdf", ".venv/x", "generator/fonts/segoeui.ttf"])
+                                  "out/x.pdf", ".venv/x", "generator/fonts/segoeui.ttf",
+                                  ".claude/settings.local.json"])
 def test_personal_paths_are_ignored(tracked, path):
     done = subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT, check=False)
     assert done.returncode == 0
+
+
+def test_the_skill_is_versioned(tracked):
+    assert ".claude/skills/apply-to-jobs/SKILL.md" in tracked
 
 
 @pytest.mark.parametrize("kind", SECRETS)
@@ -68,7 +73,7 @@ def test_the_secret_patterns_do_match(kind, sample):
 def test_every_email_is_a_made_up_one(texts):
     found = {(name, address) for name, text in texts.items()
              for address in re.findall(r"[\w.+-]+@[\w-]+(?:\.[a-z]{2,})+\b", text)}
-    assert {(name, a) for name, a in found if not a.endswith("@example.com")} == set()
+    assert {(name, a) for name, a in found if not re.search(r"@([\w-]+\.)*example\.com$", a)} == set()
 
 
 # ---------------------------------------------------------------- docs
@@ -94,9 +99,20 @@ def test_the_docs_link_to_files_that_exist(texts):
 def test_the_commands_in_the_docs_name_real_scripts(texts):
     """Catches a renamed script that the docs, or the skill, still call by its old name."""
     called = {(name, script) for name, text in texts.items() if name.endswith((".md", ".py"))
-              for script in re.findall(r"\b((?:generator|jobs)/[\w/]+\.(?:py|js|json))\b", text)}
+              for script in re.findall(r"\b((?:generator|jobs)/[\w/]+\.(?:py|js|json)|install\.py)\b", text)}
     assert called
     assert [(name, script) for name, script in called if not (ROOT / script).exists()] == []
+
+
+def test_the_options_in_the_docs_exist(texts):
+    commands = {(name, script, option) for name, text in texts.items() if name.endswith(".md")
+                for script, rest in re.findall(r"python3? ([\w/]+\.py)([^`\n#]*)", text)
+                for option in re.findall(r"(?<!\S)--[a-z-]+", rest)}
+    assert len(commands) > 5
+    # light_cv.py hands its options over to build_cv.py.
+    source = {script: texts["generator/build_cv.py" if script.endswith("light_cv.py") else script]
+              for _, script, _ in commands}
+    assert [(n, s, o) for n, s, o in commands if f'"{o}"' not in source[s]] == []
 
 
 # ---------------------------------------------------------------- the skill
@@ -126,6 +142,14 @@ def test_the_skill_description_can_be_parsed(skill):
 
 
 def test_the_skill_only_names_docs_that_exist(skill):
-    named = set(re.findall(r"<REPO>/([\w./-]+\.md)", skill[2]))
-    assert named
+    """Files of me/ do not exist until the onboarding writes them."""
+    named = set(re.findall(r"(?<![\w/])([A-Z]+\.md)\b", skill[2]))
+    assert {"APPLYING.md", "ONBOARDING.md"} <= named
     assert [doc for doc in named if not (ROOT / doc).exists()] == []
+
+
+def test_the_skill_finds_the_repo_from_its_own_folder(texts):
+    """Its text says the repository is three folders above it."""
+    name, = (n for n in texts if n.endswith("SKILL.md"))
+    assert "${CLAUDE_SKILL_DIR}/../../.." in texts[name]
+    assert (ROOT / name).parents[3] == ROOT

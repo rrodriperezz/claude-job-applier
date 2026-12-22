@@ -69,10 +69,10 @@ for (const label of ['Next', 'Siguiente']) {
 
 test('stops on the last page, where the button is disabled', async () => {
   const window = results([card(1, 'SRE', 'Acme', 'Remote')], '<button disabled>Next</button>');
-  let clicks = 0;
-  window.document.querySelector('button').addEventListener('click', () => { clicks += 1; });
+  let walks = 0;
+  scrollable(window.document.querySelector('#list')).scrollTo = () => { walks += 1; };
   await run('search_jobs.js', window);
-  assert.equal(clicks, 0);
+  assert.equal(walks, 1);
 });
 
 test('a second search adds to the first', async () => {

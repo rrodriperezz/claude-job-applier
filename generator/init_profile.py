@@ -35,6 +35,18 @@ def _spellings(place):
     return {place.lower(), "".join(c for c in plain if not unicodedata.combining(c))}
 
 
+def _place_regex(places):
+    """Whole words only: "Lima" is not in Limassol, nor "US" in Australia."""
+    words = set()
+    for p in places:
+        if p.isupper() and len(p) <= 3:
+            # Keeps its capitals: the "us" of "join us" is not a country.
+            words.add(f"(?-i:{re.escape(p)})")
+        else:
+            words |= {re.escape(s) for s in _spellings(p)}
+    return rf"(?<!\w)({'|'.join(sorted(words))})(?!\w)"
+
+
 def build_settings(field, region, places=()):
     """Settings for a field and region of presets.json, with the personal fields blank."""
     presets = load_presets()
@@ -58,7 +70,7 @@ def build_settings(field, region, places=()):
     s["filters"] = {
         "role_regex": f["role_regex"],
         "exclude_role_regex": f["exclude_role_regex"],
-        "open_location_regex": "|".join([re.escape(p) for p in sorted(here)]
+        "open_location_regex": "|".join(([_place_regex(places)] if places else [])
                                         + [r["open_location_regex"]]),
         "closed_regions": [c for c in r["closed_regions"] if c not in here],
     }

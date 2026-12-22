@@ -52,7 +52,18 @@ fonts folder; otherwise it uses DejaVu Sans (Linux) or Helvetica. Changing the
 font changes the metrics: "fits on one page" holds for the font the PDF was
 built with. `generator/fonts/` is not versioned.
 
-There are no tests or linter. Verification is visual: open the generated PDF.
+After changing code, run the tests and the linter (CI runs both on Windows, macOS
+and Linux):
+
+```bash
+uv pip install -r requirements-dev.txt
+python -m pytest
+python -m ruff check
+npm ci --prefix tests/js && npm test --prefix tests/js    # the Chrome scripts; needs Node 24
+```
+
+No test reaches the network or writes to `me/`. For a CV, tests are not enough: open
+the generated PDF and look at it.
 
 ## Commands
 
@@ -94,6 +105,7 @@ imported exits with 2.
 | `jobs/boards/watch.py`, `hn.py` | Company job board APIs (Greenhouse, Ashby, Lever, Workable) and Hacker News. Standard library only. |
 | `jobs/linkedin/*.js` | Pasted into Claude in Chrome's `javascript_tool` to read job and post searches. |
 | `jobs/linkedin/seen.py`, `contacts.py` | The log of postings read and the DM contacts database. |
+| `tests/` | pytest for the Python code, the data files and the docs; `tests/js/` runs the Chrome scripts on a fake LinkedIn page. |
 | `docs/demo/` | The README animation: `demo.html` draws it and `render.mjs` exports the GIF, the MP4 and the still (Node 22+, Chrome and ffmpeg). Fictional names only. |
 
 **When adding a technology, update `PROFILE.md` and `inventory.py`.**

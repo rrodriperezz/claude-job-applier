@@ -82,7 +82,7 @@
     },
     "north-america": {
       "search_word": "remote",
-      "open_location_regex": "united states|\\busa?\\b|canada|north america|americas|anywhere|worldwide|global|^remote$",
+      "open_location_regex": "united states|\\busa\\b|\\b(?-i:US)\\b|canada|north america|americas|anywhere|worldwide|global|^remote$",
       "closed_regions": ["eu", "europe", "emea", "uk", "united kingdom", "latam", "latin america", "apac", "india"]
     },
     "europe": {

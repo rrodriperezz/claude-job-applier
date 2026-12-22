@@ -143,12 +143,16 @@ def repo(tmp_path):
     """A copy of the scripts and the example profile, with a runner for them."""
     copy = tmp_path / "repo"
     ignore = shutil.ignore_patterns("__pycache__", "fonts")
-    for folder in ("generator", "examples", "jobs"):
+    for folder in ("generator", "examples", "jobs", ".claude/skills"):
         shutil.copytree(ROOT / folder, copy / folder, ignore=ignore)
+    for name in ("install.py", "requirements.txt"):
+        shutil.copy(ROOT / name, copy)
 
-    def run(script, *args, **env):
+    def run(script, *args, packages=True, **env):
+        """packages=False runs it with a Python that has no ReportLab, as before installing."""
+        python = [sys.executable] if packages else [sys.executable, "-S"]
         return subprocess.run(
-            [sys.executable, str(copy / script), *map(str, args)],
+            [*python, str(copy / script), *map(str, args)],
             cwd=copy, env={**os.environ, "PYTHONIOENCODING": "utf-8", **env},
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 

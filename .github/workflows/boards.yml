@@ -1,0 +1,62 @@
+name: Job boards
+
+# Companies change ATS and their slug stops answering. Once a week this looks for the
+# dead ones and keeps a single issue with the list. It never fails a pull request.
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boards
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Look for dead slugs
+    # Forks have no use for the issue.
+    if: github.repository == 'rrodriperezz/claude-job-applier'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Job boards that no longer answer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Probe every board
+        # Only a 404 counts: a timeout or a rate limit says nothing about the slug.
+        run: |
+          python3 jobs/boards/watch.py --probe > probe.txt
+          grep -E '^FAIL .*HTTP Error 404' probe.txt | awk '{print "- [ ] `" $2 "` " $3}' > dead.txt || true
+          {
+            echo "### $(wc -l < dead.txt) dead of $(wc -l < probe.txt) boards"
+            cat dead.txt
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the issue
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -s dead.txt ]; then
+            {
+              echo 'These boards answered 404 to watch.py --probe.'
+              echo 'Find where each company posts now, or take it out of jobs/boards/.'
+              echo
+              cat dead.txt
+            } > body.md
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file body.md
+            else
+              gh issue create --title "$TITLE" --body-file body.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment 'Every board answers again.'
+          fi

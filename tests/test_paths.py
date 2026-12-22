@@ -4,6 +4,7 @@ import json
 import sys
 
 import paths
+import pytest
 
 
 def write_profile(me):
@@ -31,6 +32,35 @@ def test_the_profile_in_me_takes_over(sandbox):
     assert not paths.using_examples()
     assert paths.load_settings() == {"owner": "Jäne"}
     assert paths.load_inventory().NAME == "Jane Doe"
+
+
+def test_settings_saved_by_notepad_load(sandbox):
+    write_profile(sandbox.me)
+    (sandbox.me / "settings.json").write_text('{"owner": "Jäne"}', encoding="utf-8-sig")
+    assert paths.load_settings() == {"owner": "Jäne"}
+
+
+@pytest.fixture
+def broken(sandbox, monkeypatch):
+    """A profile with only PROFILE.md. Error messages name files from the root."""
+    monkeypatch.setattr(paths, "ROOT", sandbox.me.parent)
+    write_profile(sandbox.me)
+    (sandbox.me / "settings.json").unlink()
+    (sandbox.me / "inventory.py").unlink()
+    return sandbox.me
+
+
+@pytest.mark.parametrize(("load", "name"), [
+    (paths.load_settings, "me/settings.json"), (paths.load_inventory, "me/inventory.py")])
+def test_a_half_made_profile_says_which_file_is_missing(broken, load, name):
+    with pytest.raises(SystemExit, match=f"{name} is missing.*check_setup.py"):
+        load()
+
+
+def test_settings_with_a_typo_say_where(broken):
+    (broken / "settings.json").write_text('{\n  "owner": "Jane",\n}', encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"me/settings.json is not valid JSON \(line [23]"):
+        paths.load_settings()
 
 
 def test_example_settings_and_inventory_load(sandbox):

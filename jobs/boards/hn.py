@@ -102,7 +102,7 @@ def main():
             continue
         n += 1
         head = t.strip().split("\n")[0][:160]
-        emails = sorted(set(re.findall(r"[\w.+-]+(?:@| ?\[at\] ?)[\w-]+(?:\.| ?\[dot\] ?)[\w.]+", t)))
+        emails = sorted(set(re.findall(r"[\w.+-]+(?:@| ?\[at\] ?)[\w-]+(?:(?:\.| ?\[dot\] ?)[\w-]+)+", t)))
         links = sorted(set(re.findall(r"https?://[^\s)]+", t)))[:3]
         flag = "open" if OPEN.search(t) else "remote?"
         print(f"{cid}  [{flag}]  {head}\n    email: {', '.join(emails) or '-'}  "

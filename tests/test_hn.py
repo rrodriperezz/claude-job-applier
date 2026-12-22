@@ -1,9 +1,11 @@
 """Hacker News "Who is hiring?", with a made-up thread. Default settings: DevOps, LATAM."""
 
 import json
+import re
 
 import paths
 import pytest
+from conftest import load
 
 SEARCH, ITEMS = "/search_by_date", "/items/"
 OPEN_JOB = "Acme Cloud | DevOps Engineer | REMOTE (Worldwide)"
@@ -68,6 +70,27 @@ def test_everything_else_is_left_out(thread, text):
     assert "0 matching comments" in out
 
 
+@pytest.mark.parametrize(("region", "place", "wanted"), [
+    ("north-america", [], {"us", "world"}),
+    ("latam", ["US"], {"us", "world", "latam"}),
+    ("europe", [], {"eu", "world"}),
+    ("latam", ["Uruguay"], {"latam", "world"}),
+])
+def test_the_region_of_the_user_decides_what_is_open(sandbox, web, run_main, region, place, wanted):
+    settings = load("generator/init_profile.py").build_settings("devops", region, place)
+    sandbox.me.mkdir()
+    (sandbox.me / "PROFILE.md").write_text("# Jane Doe", encoding="utf-8")
+    (sandbox.me / "settings.json").write_text(json.dumps(settings), encoding="utf-8")
+    web[SEARCH] = {"hits": [{"title": "Ask HN: Who is hiring?", "objectID": "8", "created_at": "2026-01-02"}]}
+    web[ITEMS] = {"children": [
+        {"id": "us", "text": "Acme | SRE | Remote (US only)<p>Come and join us!"},
+        {"id": "eu", "text": "Acme | SRE | London, UK | Remote (Europe only)<p>Come and join us!"},
+        {"id": "latam", "text": "Acme | SRE | Remote | LATAM<p>Come and join us!"},
+        {"id": "world", "text": "Acme | SRE | Remote (Worldwide)<p>Come and join us!"}]}
+    out = run_main(load("jobs/boards/hn.py")).out
+    assert {name for name in ("us", "eu", "latam", "world") if f"hn-{name} " in out} == wanted
+
+
 def test_emails_and_links_are_extracted(thread):
     out = thread({
         1: OPEN_JOB + "<p>Write to jobs [at] example [dot] com or hr@example.com",
@@ -76,6 +99,11 @@ def test_emails_and_links_are_extracted(thread):
     assert "jobs [at] example [dot] com" in out
     assert "hr@example.com" in out
     assert "https://jobs.example.com/1" in out
+
+
+def test_an_email_at_the_end_of_a_sentence_has_no_dot(thread):
+    out = thread({1: OPEN_JOB + "<p>Send your CV to hr@jobs.example.com. Thanks!"})
+    assert re.search(r"email: hr@jobs\.example\.com\s", out)
 
 
 def test_the_headline_is_the_first_line_without_markup(thread):

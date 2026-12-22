@@ -29,6 +29,13 @@ def test_a_fresh_clone_needs_onboarding(repo):
         assert f"me/{name}" in done.stdout
 
 
+def test_before_installing_it_says_so(repo):
+    done = repo.run(SCRIPT, packages=False)
+    assert done.returncode == 1
+    assert "NEEDS INSTALL" in done.stdout
+    assert "install.py" in done.stdout
+
+
 def test_a_complete_profile_is_ready(complete_profile):
     done = complete_profile.run(SCRIPT)
     assert done.returncode == 0, done.stdout
@@ -67,12 +74,38 @@ def test_broken_settings_are_reported_not_raised(complete_profile):
 
 
 @pytest.mark.parametrize(("section", "key"), [
-    ("candidate", "email"), ("salary", "remote"), ("linkedin", "jobs_search_url"), ("filters", "role_regex")])
+    ("candidate", "email"), ("targets", "roles"), ("linkedin", "jobs_search_url"), ("filters", "role_regex")])
 def test_an_empty_setting_is_named(complete_profile, section, key):
     change_settings(complete_profile, lambda s: s[section].update({key: ""}))
     done = complete_profile.run(SCRIPT)
     assert done.returncode == 1
-    assert f"{section}.{key}" in done.stdout
+    line, = (x for x in done.stdout.splitlines() if section in x)
+    assert key in line
+
+
+def test_one_salary_figure_is_enough(complete_profile):
+    """Someone who only wants local jobs has no remote salary."""
+    empty = dict.fromkeys(["remote", "english_posting", "local_net", "local_gross"], "")
+    change_settings(complete_profile, lambda s: s["salary"].update(empty))
+    done = complete_profile.run(SCRIPT)
+    assert done.returncode == 1
+    assert "salary" in done.stdout
+    change_settings(complete_profile, lambda s: s["salary"].update(local_net="UYU 1/month"))
+    assert complete_profile.run(SCRIPT).returncode == 0
+
+
+def test_a_filter_that_does_not_compile_is_reported(complete_profile):
+    change_settings(complete_profile, lambda s: s["filters"].update(role_regex="devops|(sre"))
+    done = complete_profile.run(SCRIPT)
+    assert done.returncode == 1
+    assert "role_regex" in done.stdout
+    assert "Traceback" not in done.stderr
+
+
+def test_example_values_only_count_as_whole_words(complete_profile):
+    """A real employer can contain the name of a made-up one."""
+    edit(complete_profile.me / "inventory.py", "Northwind Hosting", "CloudCorp")
+    assert complete_profile.run(SCRIPT).returncode == 0
 
 
 @pytest.mark.parametrize("value", [None, "yes"])

@@ -35,9 +35,10 @@ def cv():
 
 
 def long_experience(jobs, bullets=6):
-    return [{"title": f"Engineer {j}", "company": "Harbor Savings", "location": "Remote", "dates": "2020 – 2021",
-             "bullets": [f"Job {j}, bullet {b}: shipped something useful for the team." for b in range(bullets)]}
-            for j in range(jobs)]
+    return [{
+        "title": f"Engineer {j}", "company": "Harbor Savings", "location": "Remote", "dates": "2020 – 2021",
+        "bullets": [f"Job {j}, bullet {b}: shipped something useful." for b in range(bullets)],
+    } for j in range(jobs)]
 
 
 def pages(path):
@@ -82,7 +83,8 @@ def test_every_layout_fits_a_normal_cv_on_one_page(build_cv, cv, layout):
 def test_each_layout_writes_its_own_file(build_cv, cv, sandbox):
     for layout in LAYOUTS:
         getattr(build_cv, layout)(cv())
-    assert {p.name for p in sandbox.out.iterdir()} == {"JaneDoeCV.pdf", "JaneDoeCV-ATS.pdf", "JaneDoeCV-Pro.pdf"}
+    assert {p.name for p in sandbox.out.iterdir()} == {
+        "JaneDoeCV.pdf", "JaneDoeCV-ATS.pdf", "JaneDoeCV-Pro.pdf"}
 
 
 def test_the_ats_file_name_can_be_set(build_cv, cv):
@@ -125,12 +127,16 @@ def test_ats_overflow_warns_and_reports_the_pages(build_cv, cv, capsys):
 
 def test_ats_scale_wins_the_page_back_without_cutting_content(build_cv, cv, pdf_text, capsys):
     crowded = {"EXPERIENCE": long_experience(5)}
-    assert build_cv.build_ats(cv(**crowded))[1] == 2
+    out, reported = build_cv.build_ats(cv(**crowded))
+    assert reported == 2
+    left, bottom, right, top = box(out, "Jane Doe")
     capsys.readouterr()
     out, reported = build_cv.build_ats(cv(**crowded, ATS_SCALE=0.75))
     assert reported == 1
     assert "WARNING" not in capsys.readouterr().out
     assert "Job 4, bullet 5" in pdf_text(out)
+    scaled = box(out, "Jane Doe")
+    assert scaled[3] - scaled[1] == pytest.approx((top - bottom) * 0.75, rel=0.05)
 
 
 def test_ats_skills_can_be_grouped(build_cv, cv, pdf_text):
@@ -210,6 +216,21 @@ def test_a_module_that_fits_does_not_exit(build_cv, module, sandbox, capsys, fla
     build_cv.main([a for a in (module("cv_ok"), flag) if a])
     assert (sandbox.out / f"JaneDoeCV{suffix}.pdf").exists()
     assert "WARNING" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("flag", ["--ats", "--pro", None])
+def test_png_draws_the_page_next_to_the_pdf(build_cv, module, sandbox, flag):
+    build_cv.main([a for a in (module("cv_ok"), flag, "--png") if a])
+    pdf, = sandbox.out.glob("*.pdf")
+    with Image.open(pdf.with_suffix(".png")) as image:
+        assert image.height > image.width > 800
+        assert len(image.convert("L").getcolors()) > 1, "the page is not blank"
+
+
+def test_png_writes_one_image_per_page(build_cv, module, sandbox):
+    build_cv.main([module("cv_long", OVERFLOW), "--ats", "--png"])
+    images = sorted(p.name for p in sandbox.out.glob("*.png"))
+    assert images[:2] == ["JaneDoeCV-ATS-1.png", "JaneDoeCV-ATS-2.png"]
 
 
 @pytest.mark.parametrize("args", [["--pro"], []])

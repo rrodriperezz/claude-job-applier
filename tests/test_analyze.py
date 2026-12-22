@@ -250,9 +250,9 @@ def test_gaps_are_noted_in_the_draft_and_never_claimed(analyze):
 
 
 def test_skills_lead_with_the_posting_and_top_up_to_six(analyze):
-    _, cv = draft(analyze, TITLE + "Grafana and Git. Remote.")
+    _, cv = draft(analyze, TITLE + "Grafana, Python and Linux. Remote.")
     labels = [label for label, _ in cv.SKILLS]
-    assert labels[:2] == ["Grafana", "Git"]
+    assert labels[:3] == ["Grafana", "Python", "Linux"]
     assert len(labels) == len(set(labels)) == 6
 
 
@@ -331,6 +331,13 @@ def test_an_empty_posting_is_an_error_message_not_a_crash(analyze, run_main, pos
         run_main(analyze, posting(text))
     assert stop.value.code == 2
     assert "empty" in capsys.readouterr().err
+
+
+def test_a_posting_that_is_not_there_is_an_error_message(analyze, run_main, capsys, tmp_path):
+    with pytest.raises(SystemExit) as stop:
+        run_main(analyze, tmp_path / "nope.txt")
+    assert stop.value.code == 2
+    assert "nope.txt" in capsys.readouterr().err
 
 
 def test_a_posting_or_a_batch_is_required(analyze, run_main):

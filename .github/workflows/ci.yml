@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          activate-environment: true
+          enable-cache: true
+          cache-dependency-glob: requirements*.txt
+      - run: uv pip install -r requirements-dev.txt
+      - run: ruff check --output-format=github
+
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - { os: windows-latest, python: "3.11" }
+          - { os: windows-latest, python: "3.14" }
+          - { os: macos-latest, python: "3.14" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          activate-environment: true
+          enable-cache: true
+          cache-dependency-glob: requirements*.txt
+      - run: uv pip install -r requirements-dev.txt
+      - run: python -m pytest --cov --cov-report=term --cov-report=xml
+      - name: Coverage summary
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: |
+          {
+            echo '### Coverage'
+            python -m coverage report --format=markdown
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  chrome-scripts:
+    name: Chrome scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: tests/js/package-lock.json
+      - run: npm ci --prefix tests/js --no-audit --no-fund
+      - run: npm test --prefix tests/js
+      - run: node --check docs/demo/render.mjs
+
+  # What a new user does right after cloning, with the Python their system has.
+  install:
+    name: install.py on ${{ matrix.os }}${{ matrix.uv && ' with uv' || '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        uv: [true, false]
+        include:
+          - python: python3
+          - os: windows-latest
+            python: python
+    env:
+      PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: requirements.txt
+      - name: Check that uv is ${{ matrix.uv && 'there' || 'not there' }}
+        env:
+          WANTED: ${{ matrix.uv }}
+        run: |
+          "$PYTHON" --version
+          found=false
+          if command -v uv; then found=true; fi
+          test "$found" = "$WANTED"
+      - name: Install
+        run: |
+          "$PYTHON" install.py --global
+          test -s "$HOME/.claude/skills/apply-to-jobs/SKILL.md"
+      - name: Build the example CV with the system's Python
+        run: |
+          rm -rf out
+          "$PYTHON" generator/build_cv.py cv_acme_sre --ats --png | tee build.log
+          grep -F '(1 page)' build.log
+          test -s out/AlexExample-CV-SRE-Acme.pdf
+          test -s out/AlexExample-CV-SRE-Acme.png
+      - name: A new clone asks for the onboarding
+        run: |
+          "$PYTHON" generator/check_setup.py > setup.log && exit 1
+          cat setup.log
+          grep -F 'NEEDS ONBOARDING' setup.log
+      - name: Uninstall
+        run: |
+          "$PYTHON" install.py --uninstall
+          test ! -e .venv
+          test ! -e "$HOME/.claude/skills/apply-to-jobs"

@@ -15,7 +15,7 @@ filterwarnings = [
 [tool.coverage.run]
 branch = true
 # Patterns instead of `source`: they also match the throwaway copy that `repo` runs.
-include = ["*/generator/*.py", "*/jobs/*/*.py"]
+include = ["*/generator/*.py", "*/jobs/*/*.py", "*/install.py"]
 relative_files = true
 parallel = true
 # Many tests run the scripts as a user would, in their own process.
@@ -25,6 +25,7 @@ patch = ["subprocess"]
 # Count that copy as the original.
 generator = ["generator", "*/repo/generator"]
 jobs = ["jobs", "*/repo/jobs"]
+root = [".", "*/repo"]
 
 [tool.coverage.report]
 show_missing = true
@@ -46,3 +47,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # CV data modules import names only to re-export them, and hold long prose in strings.
 "examples/*.py" = ["E501", "F401", "I001"]
+# It switches to .venv before importing reportlab.
+"generator/build_cv.py" = ["E402"]
+# It has to run far enough on an old Python to say that a newer one is needed.
+"install.py" = ["UP"]
